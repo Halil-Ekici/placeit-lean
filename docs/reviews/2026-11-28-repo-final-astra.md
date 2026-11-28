@@ -56,3 +56,4 @@ The account of eight sessions and their dates is project history that I cannot c
 - `docs/progress.md`: `m` is the minimum over `[0,1]`; Section 5 now names the two open steps for the curvature identity, says that the countermodel's `M` contains an interval, separates the `√n` mode-deviation models, and Section 8 says what Open Problem 3 would and would not exclude.
 - `Progress.lean`: the `CertifiedInterval` docstring uses `⊆`.
 - Not changed yet: the split sentence in §1 of the research note (the note mirrors revision 45 of the live document; to be fixed in its next revision). `[the author]` is a placeholder inserted before review; the real files name the author.
+- Later the same day: the two wording fixes in the research note (the split sentence in §1 and "explicit" in the abstract) were made in revision 47 of the live document and in `docs/research-note.md`.

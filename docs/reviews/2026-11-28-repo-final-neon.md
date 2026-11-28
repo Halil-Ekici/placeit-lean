@@ -89,3 +89,4 @@ Mostly clear, candid, and consistent with `docs/research-note.md` (note: I canno
 - Item 5: the `CertifiedInterval` docstring now says that nonemptiness comes from `Localization`.
 - Item 2: `[the author]` is a placeholder inserted into the review copy only; the real files name the author.
 - Not changed yet: wording in `docs/research-note.md` (it mirrors revision 45 of the live document; to be fixed in its next revision).
+- Later the same day: the two wording fixes in the research note (the split sentence in §1 and "explicit" in the abstract) were made in revision 47 of the live document and in `docs/research-note.md`.

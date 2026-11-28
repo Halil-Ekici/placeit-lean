@@ -2,7 +2,7 @@
 
 Halil İbrahim Ekici · draft research note, 28 November 2026. Every claim carries a status label.
 
-Exported from the working document at revision 45.
+Exported from the working document at revision 47.
 
 ## Abstract
 
@@ -10,7 +10,7 @@ The main question is still open: does B*(A)/A converge, where B*(A) is a box cou
 
 What we can prove:
 - Every accumulation point of B*(A)/A lies in the certified interval (0.690848, 0.691988).
-- The limit exists if an explicit one-dimensional variational problem has a unique minimizer. Strict convexity of an explicit function R on a short interval would be enough.
+- The limit exists if a one-dimensional variational problem, defined by the limit shape g (which has no known closed form), has a unique minimizer. Strict convexity of a related function R on a short interval would be enough.
 - The pressure has a Riccati formulation with computable truncations. For two truncations we certify strict convexity on the relevant interval.
 - An exact boundary identity holds with no extra hypotheses.
 
@@ -24,7 +24,7 @@ B distinct numbers are drawn uniformly without replacement from {1, …, A}, whe
 
 Question. Does B*(A)/A converge for every choice B*(A) ∈ S_A?
 
-Write V(n,b) = C(n,b)·P(n,b), with V(n,0) = V(n,n) = 1 and V(n,b) = 0 for b < 0 or b > n. The first arrival splits the remaining n−1 values into a smaller part of size a and a larger part of size d. The two parts are then independent subgames. This gives the exact recursion (PROVED):
+Write V(n,b) = C(n,b)·P(n,b), with V(n,0) = V(n,n) = 1 and V(n,b) = 0 for b < 0 or b > n. The first arrival splits the remaining n−1 values into a smaller part of size a and a larger part of size d. If the first arrival goes into box j+1, a win needs exactly j of the later arrivals to be smaller and b−1−j to be larger; the probability of that split gives the binomial factors absorbed into V. Given the split, the arrival orders on the two sides are independent and uniform, so each side is a smaller copy of the game. This gives the exact recursion (PROVED):
 
     b V(n,b) = sum_{a+d=n-1} max_j V(a,j) V(d,b-1-j),   1 ≤ b ≤ n.
 
