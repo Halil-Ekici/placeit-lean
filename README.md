@@ -44,3 +44,7 @@ lake build
 Research question and coordination: Halil İbrahim Ekici. The proofs, certificates and code in the research archive, and the Lean code here, were produced with AI models (GPT-6.2 Astra, Claude Opus 5.5, Gemini) and cross-checked by AI models. No result has yet been checked by a human expert.
 
 Game reference: P. Ruiz Cuevas, C. Chock, B. Subercaseaux, *A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting*, Computers and Games 2024, Springer 2025, [doi:10.1007/978-3-031-86585-5_15](https://doi.org/10.1007/978-3-031-86585-5_15).
+
+## License
+
+Copyright 2026 Halil İbrahim Ekici. Licensed under the [Apache License 2.0](LICENSE).
