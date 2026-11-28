@@ -34,7 +34,7 @@ Given localization, uniqueness is sufficient for the main question. It is not kn
 
 ## 2. Reformulations of uniqueness
 
-Let `Ψ(h) = max_{t ∈ [0,1]} [g(t) + h t]` (the pressure) and `R(u) = exp Ψ(log u)`, with `m = min(g − H)`.
+Let `Ψ(h) = max_{t ∈ [0,1]} [g(t) + h t]` (the pressure) and `R(u) = exp Ψ(log u)`, with `m = min_{t ∈ [0,1]} (g(t) − H(t))`.
 
 - **Support line (PROVED).** `R(u) ≥ e^m (1 + u)` for all `u > 0`, with equality exactly when `u/(1+u) ∈ M`.
 - `Ψ` is convex in `h`, but **convexity of `R` in `u` is not proved.** So `M` could in principle be several separate points.
@@ -61,7 +61,20 @@ Countermodels show that the following cannot prove uniqueness on their own:
 
 These suggest that a proof must use the exact sum over splits in large rows.
 
-## 5. Numerical picture (NUMERICAL)
+## 5. Where the work is stuck
+
+There have been eight research sessions. The framework of Section 1 was in place after the first sessions. Since session 5 (22 November 2026), four sessions have ended at the same missing step: **proving that `M` is a single point.**
+
+Concretely, the missing step is to rule out that `R` touches its support line `e^m (1 + u)` at two or more points of `I₀` (Section 2). Each available tool stops short of this:
+
+- **Truncations.** `R_32` and `R_64` are certified strictly convex near `I₀`, and `R_N → R`. But the bound `0 ≤ log R_N − log R ≤ 64/N` controls values, not second derivatives, so strict convexity does not pass to `N = ∞`. A uniform bound `R_N'' ≥ η > 0` on `I₀` for all large `N` would close the gap (Open Problem 2 of the note).
+- **Curvature identity.** `R R'' = 2 R' 𝓑 − λ` is proved only under regularity assumptions on `R` and on the losses that are themselves open. Two steps remain: justify the identity on `I₀`, and prove `2R'𝓑 > λ` throughout `I₀`. The values `2R'𝓑 ≈ 0.519` and `λ ≈ 0.310` are numerical estimates at `u = 2.24`.
+- **Boundary identity.** It holds without extra assumptions and could exclude an affine piece of `R` (Open Problem 3 of the note), but that would rule out an interval of minimizers, not several isolated ones.
+- **Countermodels** (Section 4). One model keeps the first 48 exact rows, the amplitude bounds, supermultiplicativity and a lower bound `≥ 0.4037` on the mean loss, and still has an affine piece of `R`, so its `M` contains a nondegenerate interval. So these ingredients alone, however precisely they are computed, cannot prove uniqueness. (Other models, which satisfy the cut inequalities and energy identities, block a different route: they have mode deviation of order `√n`, which rules out bounded mode deviation but not convergence of the ratio.)
+
+The recent sessions produced reformulations of this step, not new leverage on it. Our estimate (not a proved fact) is that more sessions of the same kind are unlikely to help. What is needed is a human expert reading, or a genuinely different method that uses the exact split structure of large rows (Section 8).
+
+## 6. Numerical picture (NUMERICAL)
 
 | Quantity | Value | Data |
 |---|---|---|
@@ -69,7 +82,7 @@ These suggest that a proof must use the exact sum over splits in large rows.
 | Beatty form `B*(n) = ⌊cn + d⌋`, `d ≈ 0.6331` | holds | `10 ≤ n ≤ 6000` (checked in Lean for `10 ≤ n ≤ 48`) |
 | curvature at the minimizer | `F'' ≈ 2.03 > 0` | `n ≤ 6000` |
 
-## 6. What is checked in Lean
+## 7. What is checked in Lean
 
 | Lean theorem | What it says | Method |
 |---|---|---|
@@ -90,8 +103,8 @@ Each use of `native_decide` adds an axiom that asserts the result of the compile
 
 Not proved in Lean: that the recursion matches the game for all `A` (stated as `RecursionMatchesGame` in `Problem.lean`), the shape limit, localization and the certified interval (stated as `ShapeLimit`, `Localization`, `CertifiedInterval` in `Progress.lean`; `Uniqueness` there is the open problem). The cut inequalities, the error rate and the tools of Section 3 have no Lean statement yet.
 
-## 7. Next steps
+## 8. Next steps
 
 1. Get the research note read by a human expert.
 2. In Lean: prove `RecursionMatchesGame` (the recursion is correct for the game) and the cut inequalities.
-3. In the research: a genuinely new idea for uniqueness, for example showing directly that the true split structure rules out an affine branch of `R` (Open Problem 3 of the note).
+3. In the research: a genuinely new idea for uniqueness, for example showing directly that the true split structure rules out an affine branch of `R` (Open Problem 3 of the note). That alone would exclude an interval of minimizers, not several isolated ones.

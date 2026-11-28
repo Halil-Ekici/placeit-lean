@@ -35,7 +35,7 @@ For fixed `A`, one box is easy (it always wins), and `B = A` is easy too (number
 | 6000 | {4149} | — | 0.69150 |
 | 9500 | {6569} | — | 0.69147 |
 
-For `A ≤ 48` Lean proves the sets `S_A` (`PlaceitLean/Checks.lean`). For `A = 3, 5, 10` it also proves the exact minimum; for `A = 20, 30, 48` it proves rational bounds that fix the digits shown before `…` (`P_twenty_bounds`, `P_thirty_bounds`, `P_fortyEight_bounds`). The ratios `B*/A` are rounded. The rows for 6000 and 9500 come from outward-rounded certified tables in the research archive and are not checked in Lean.
+For the displayed rows with `A ≤ 48`, Lean proves the sets `S_A` (`PlaceitLean/Checks.lean`). For `A = 3, 5, 10` it also proves the exact minimum; for `A = 20, 30, 48` it proves rational bounds that fix the digits shown before `…` (`P_twenty_bounds`, `P_thirty_bounds`, `P_fortyEight_bounds`). The ratios `B*/A` are rounded. The rows for 6000 and 9500 come from outward-rounded certified tables in the research archive and are not checked in Lean.
 
 ## The question
 

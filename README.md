@@ -11,7 +11,7 @@ The hardest box ratio in the PlaceIt game: the problem, the progress so far, and
 ## Read
 
 - [docs/problem.md](docs/problem.md): the game, an example, the question and the exact recursion.
-- [docs/progress.md](docs/progress.md): what is proved, certified, conditional or only numerical, what fails, and what Lean checks.
+- [docs/progress.md](docs/progress.md): what is proved, certified, conditional or only numerical, what fails, where the work is stuck, and what Lean checks.
 - [docs/research-note.md](docs/research-note.md): the research note (English, with status labels on every claim).
 - [docs/reviews/](docs/reviews/): AI referee reports on the research note and on this repository.
 
@@ -25,9 +25,9 @@ The hardest box ratio in the PlaceIt game: the problem, the progress so far, and
 | `PlaceitLean/Progress.lean` | the main research results as exact `Prop`s, and the proved reduction `limit_of_uniqueness` |
 | `PlaceitLean/Checks.lean` | finite facts from the note: small values, hardest box counts up to `A = 48`, the Beatty pattern for `10 ≤ n ≤ 48` |
 
-There is no `sorry` in the project. Statements that are proved only on paper appear as `def … : Prop`, never as theorems.
+There is no `sorry` in the project. The main paper results that have a Lean statement appear as `def … : Prop`, never as theorems; the other paper results are described only in the docs.
 
-Some finite checks use `native_decide`, which trusts Lean's compiler as well as its kernel (each use adds an axiom, visible with `#print axioms`). Smaller checks use `decide +kernel`, which trusts only the kernel. The table in [docs/progress.md](docs/progress.md#6-what-is-checked-in-lean) lists the method for each theorem.
+Some finite checks use `native_decide`, which trusts Lean's compiler as well as its kernel (each use adds an axiom, visible with `#print axioms`). Smaller checks use `decide +kernel`, which trusts only the kernel. The table in [docs/progress.md](docs/progress.md#7-what-is-checked-in-lean) lists the method for each finite check.
 
 ### Build
 

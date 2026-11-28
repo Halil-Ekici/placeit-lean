@@ -46,7 +46,8 @@ def Localization (g : ℝ → ℝ) : Prop :=
     Tendsto (fun A => Metric.infDist ((Bs A : ℝ) / A) (Minimizers g)) atTop (𝓝 0)
 
 /-- **Certified interval** (certificate: binary80 tables for `n ≤ 12000` with outward rounding
-and a proved error factor `1 + 10⁻⁸`): `M ⊂ (0.690848, 0.691988)`. -/
+and a proved error factor `1 + 10⁻⁸`): `M ⊆ (0.690848, 0.691988)`. On its own this does not say
+that `M` is nonempty; `Localization` does. -/
 def CertifiedInterval (g : ℝ → ℝ) : Prop :=
   Minimizers g ⊆ Set.Ioo (0.690848 : ℝ) 0.691988
 
