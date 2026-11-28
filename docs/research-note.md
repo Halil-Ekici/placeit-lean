@@ -2,7 +2,7 @@
 
 Halil İbrahim Ekici · draft research note, 28 November 2026. Every claim carries a status label.
 
-Exported from the working document at revision 47.
+Based on revision 47 of the working document, with a link to the Lean repository added in §8.
 
 ## Abstract
 
@@ -182,6 +182,8 @@ The constants below are floating-point estimates (NUMERICAL), not certificates, 
 These certificates were rerun from the project archive on 26 November 2026; the certified optima for A = 6000 and 9500 were not: exact integer DP for n ≤ 48; the interval certificate for M with its strip induction; the validated ODE enclosures for R_32'' and R_64''; the exact check of the d_12 = 0 counterexample.
 
 The certificate for M relies on certified binary80 tables for n ≤ 12000, with a proved error factor of 1 + 10^{−8}. Code and outputs are available on request.
+
+A Lean 4 formalization of the problem statement, the finite checks and the reduction to uniqueness is at https://github.com/Halil-Ekici/placeit-lean (commit 3941fb2).
 
 AI assistance. The proofs, certificates and code in the project archive were produced in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini), which the author set up and coordinated. Cross-checks were also run by AI models. No claim has yet been checked by a human expert.
 
