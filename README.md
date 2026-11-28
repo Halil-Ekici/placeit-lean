@@ -12,6 +12,7 @@ The hardest box ratio in the PlaceIt game: the problem, the progress so far, and
 
 - [docs/problem.md](docs/problem.md): the game, an example, the question and the exact recursion.
 - [docs/progress.md](docs/progress.md): what is proved, certified, conditional or only numerical, what fails, where the work is stuck, and what Lean checks.
+- [docs/definition-audit.md](docs/definition-audit.md): every Lean definition and main theorem next to the research note, with what matches and what differs.
 - [docs/research-note.md](docs/research-note.md): the research note (English, with status labels on every claim).
 - [docs/reviews/](docs/reviews/): AI referee reports on the research note and on this repository.
 
