@@ -161,7 +161,9 @@ The main question is whether B*(A)/A converges; Problem 1 would settle it. Probl
 1. Uniqueness. Is M = argmin(g − H) a single point? A sufficient condition: is R(u) = exp Ψ(log u) strictly convex on I_0 = [2.23465, 2.24663]?
 2. Curvature. Prove R R'' = 2R'𝓑 − λ rigorously on I_0, with λ the mean normalized loss, together with 2R'𝓑 > λ. Alternatively, prove inf_I R_N'' ≥ η > 0 for all large N.
 3. No affine branch. Suppose R(v) = q(1+v) with q = e^m on an open interval J. Take u < U in J, ε = (U−u)/(1+U), and Abel means A_η(w) = ηΣ_{n≥1} d_n(w)R(w)^{1−n}(1−η)^{n−1}. Show that the true split structure forces
+
        q [ sum_{n≥0} M_n(u)/(q(1+U))^n − q/ε ] > ∫_0^1 t A_{εt}(u + (1−t)(U−u)) dt.
+
    On such a branch the boundary identity makes the left side at most the right side, so this would be a contradiction. It excludes an interval of minimizers, not isolated ones.
 4. Mode quasi-additivity. Is there D with |β_n − 1 − β_a − β_d| ≤ D for all a + d = n−1 and all maximizing degrees, uniformly for h = log u near logit M? Numerically D = 2 for n ≤ 6000. §10.6 states a sharper conjecture for a cut without a pivot.
 5. Beatty form. Is B*(n) = ⌊cn + d⌋ for all n ≥ 10, with d ≈ 0.6331? This holds for 10 ≤ n ≤ 6000 with c ∈ [0.69141915, 0.69141965] (NUMERICAL).
@@ -201,7 +203,7 @@ Notation. The levels of row n are α_n(b) = log V(n, b+1) − log V(n, b). For l
 
 ### 9.1 An almost-everywhere criterion (PROVED)
 
-Ψ is convex, so Ψ'' is a nonnegative measure. With Ψ_n = (1/n) log Z_n(e^h) one has Ψ_n'' = Var_n(h)/n and, by Fatou, for h₁ < h₂
+Ψ is convex, so Ψ'' is a nonnegative measure. With Ψ_n = (1/n) log Z_n(e^h) one has Ψ_n'' = Var_n(h)/n, where Var_n(h) is the variance of b under the weights V(n,b)e^{hb}, and, by Fatou, for h₁ < h₂ (one-sided derivatives where Ψ is not differentiable)
 
     Ψ'(h₂) − Ψ'(h₁) ≥ ∫_{h₁}^{h₂} liminf_n Var_n(h)/n dh.
 
@@ -209,7 +211,7 @@ Hence M is a single point as soon as liminf_n Var_n(h)/n > σ(h)(1 − σ(h)) fo
 
 ### 9.2 Exact one-step structure (PROVED)
 
-For a split a + d = n − 1 let W_a(c) = max_j V(a, j)V(d, c − j), with merged levels m^a_c = log W_a(c+1) − log W_a(c) and posterior weights q_a(c) = W_a(c)/Σ_{a'} W_{a'}(c).
+For a split a + d = n − 1 let W_a(c) = max_j V(a, j)V(d, c − j), with merged levels m^a_c = log W_a(c+1) − log W_a(c) and posterior weights q_a(c) = W_a(c)/Σ_{a'} W_{a'}(c). Item 1, and every statement below that reads merged levels as child levels, assumes that the child rows are log-concave (certified for n ≤ 400, conjectured in general; §10.2, §10.6).
 
 1. Merge. The level list of W_a is the sorted union of the level lists of rows a and d; counting functions add.
 2. Parent level. α_n(c+1) = log((c+1)/(c+2)) + log Σ_a q_a(c) e^{m^a_c}. Each parent level is a weighted average of one selected child level per split, plus a fixed shift.
@@ -239,7 +241,7 @@ Heuristic derivation. If the children are Beatty with parameters (ψ, θ), the m
 
 With R(u) = exp Ψ(log u), K_n = M_n/Rⁿ, τ = Ψ', v = Ψ'':
 
-1. Amplitude. c_∞(h) = lim [2 log M_n(e^h) − log M_2n(e^h)] exists, equals log R'(e^h) to 10⁻⁷, and n(c_n − c_∞) = −(1/(2v))(ρ_n² − 1/12), where ρ_n is the distance from the continuous vertex of row n to the nearest integer. For h in [0.80408, 0.80945], which covers log I_0 of §3, c_∞ is strictly increasing with slope 0.2345. (Strict monotonicity of c_∞ on an interval is equivalent to strict convexity of R there, given c_n → log R'.)
+1. Amplitude. With c_n(h) = 2 log M_n(e^h) − log M_2n(e^h), the limit c_∞(h) = lim c_n(h) exists, equals log R'(e^h) to 10⁻⁷, and n(c_n − c_∞) = −(1/(2v))(ρ_n² − 1/12), where ρ_n is the distance from the continuous vertex of row n to the nearest integer. For h in [0.80408, 0.80945], which covers log I_0 of §3, c_∞ is strictly increasing with slope 0.2345. (Strict monotonicity of c_∞ on an interval is equivalent to strict convexity of R there, given c_n → log R'.)
 2. Mean Bellman loss. λ = (R'²/2)·(1/(12v) + v/τ²), within 10⁻³ of the measured value (0.30966 against 0.30968 at h = 0.8068). Together with the curvature identity of §5 this is a quadratic equation for Ψ'' in terms of 𝓑; its larger root reproduces the measured Ψ'' to 10⁻³.
 
 Both laws fail near strong resonances (by up to 20% at density 2/3). They do not give a proof: 𝓑 is not an independent input, and the value of the loss rests on the equidistribution of the Beatty phase.
@@ -280,7 +282,7 @@ Without saturation g'' would have a bad-sign logarithmic singularity on a dense 
 
 Further closed routes, in addition to §6 (with proofs or countermodels in the project files): worst-case inductions at a fixed tilt; convergence of B*(n)/n from the soft inequalities alone; a self-improving scheme through the curvature identity; a perturbative bootstrap around the Beatty form (small children are never perturbative); the hypothesis that a row's deviation is uncorrelated with its own Beatty phase (false numerically, 9.3); comparison with phase-free relaxations (continuous budgets, ℓ^p interpolation between the sum and the maximum), which converge to g uniformly but do not control its curvature.
 
-Equivalent form of the target. With θ = 1/2 − ψ'/ψ, the inequality ψ' > ψ(1 − ψ) reads θ < ψ − 1/2; near density 0.6914 this is −0.044 against 0.191.
+Equivalent form of the target. With θ = 1/2 − Ψ''/Ψ' as in 9.3, the inequality Ψ'' > Ψ'(1 − Ψ') reads θ < Ψ' − 1/2; near density 0.6914 this is −0.044 against 0.191.
 
 ## 10. Consecutive rows and an entropy normalisation
 
@@ -290,7 +292,7 @@ Notation. α_n(b) are the levels of §9. ℓ(x) = x log x and κ(m) = ℓ(m+1) �
 
 ### 10.1 Probability monotonicity (PROVED)
 
-For all n and b: P(n+1, b) ≤ P(n, b) and P(n+1, b+1) ≤ P(n, b).
+For all n and 0 ≤ b ≤ n: P(n+1, b) ≤ P(n, b) and P(n+1, b+1) ≤ P(n, b).
 
 Proof (coupling). For the first, the (n,b)-player draws u uniformly from {1, …, n+1}, relabels each arrival x as x + [x ≥ u] and copies an optimal strategy for (n+1, b). The relabelled sequence is a uniform ordered b-tuple from {1, …, n+1} and the map preserves order. For the second, the player feeds u as a first arrival to an optimal strategy for (n+1, b+1), then proceeds as before and deletes the box that received u. The first inequality is attained: P(2r+1, 2) = P(2r+2, 2).
 
@@ -305,7 +307,7 @@ Conjecture (I). α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b) for 0 ≤ b ≤ n−1.
 5. A one-step induction fails (PROVED by exact arithmetic). Let 𝒞 be the class of families with V(k,0) = 1, V(k,1) = k, V(k,k) = 1, log-concave rows and consecutive rows interlacing. Take V(3,·) = 1, 3, 3, 1; V(4,·) = 1, 4, 4, 33/10, 1; V(5,·) = 1, 5, 11/2, 47/10, 33/10, 1. The recursion gives V(6,·) = 1, 6, 12, 31/3, 147/20, 96/25, 1 and V(7,·) = 1, 7, 33/2, 20, 85/6, 463/50, 199/50, 1. Rows 5 and 6 interlace, rows 6 and 7 do not: V(7,4)V(6,3) − V(7,3)V(6,4) = −11/18. This family violates 10.1. With 10.1 added to the hypotheses the step holds for row sizes up to 6 (exact branch and bound, one AI run) and no violation was found up to 16, but the margins found by directed search come close to zero (0.003 in units of a gap, against at least 0.8 on the true rows) (NUMERICAL).
 6. The right inequality follows from a stochastic interlacing of the posterior laws of the split point of rows n and n+1 (PROVED). That property holds on the true rows for n ≤ 400 but is not preserved by the recursion under perturbations (NUMERICAL).
 
-(I) is the condition called ratio-dominance in the literature on log-concave sequences (Gross, Mansour, Tucker and Wang, arXiv:1407.6325, as reported by an AI literature search; the author has not checked the reference). We know no version for max-convolutions.
+(I) is the condition called ratio-dominance in the literature on log-concave sequences (J. L. Gross, T. Mansour, T. W. Tucker and D. G. L. Wang, Log-concavity of combinations of sequences and applications to genus distributions, arXiv:1407.6325; found by an AI literature search, and its abstract names ratio-dominance, but the definition there has not been compared with (I) line by line). We know no version for max-convolutions.
 
 ### 10.3 Entropy normalisation (NUMERICAL, with a PROVED implication)
 
@@ -314,13 +316,13 @@ Two inequalities hold on every row tested:
     (A)  α_n(b−1) − α_n(b) ≤ κ(b) + κ(n−b)            (1 ≤ b ≤ n−1),
     (B)  0 ≤ α_n(b) − α_{n+1}(b+1) ≤ κ(b+1)            (0 ≤ b ≤ n−1).
 
-(A) says that E(n,·) is log-convex on 0, …, n. The left half of (B) is part of (I); the right half says that b ↦ [P(n+1,b+1)/P(n,b)]·(1+1/b)^b is non-decreasing.
+(A) says that E(n,·) is log-convex on 0, …, n. The left half of (B) is part of (I); the right half says that b ↦ [P(n+1,b+1)/P(n,b)]·(1+1/b)^b is non-decreasing, with (1+1/b)^b read as 1 at b = 0.
 
 1. Evidence. Exact integer arithmetic for n ≤ 370 (CERTIFICATE, one AI run; an independent rational run covers n ≤ 110). Floating point for all n ≤ 2001 and all b: the largest ratio of the two sides is 0.99718 for (A), at (n,b) = (2000, 12), and 0.99717 for (B). Window rows for n ≤ 20000 at densities 0.6915 and 2/3, central 40% of each window: largest ratio 0.86 for (A) and 0.889 for (B). (Entries near the lower edge of a truncated window are unreliable and were excluded; this part was not covered by a referee pass.)
 2. The same statements with the binomial coefficient C(n,b) in place of C°(n,b), that is log-convexity of P(n,·), fail in a boundary layer b ≲ 1.1·√n (see also §6). With C° the layer disappears.
 3. The companion bound α_{n+1}(b) − α_n(b) ≤ κ(n−b) is false (about 710 violations for n ≤ 2000, ratio up to 1.017).
 4. Profile. At n = 2000 the ratio of the two sides of (A) is 0.71, 0.98, 0.997, 0.98, 0.88, 0.71, 0.567, 0.327 at b = 1, 3, 10, 100, 600, 1000, 1383, 1700. The maximum over a row tends to 1: its margin decays like 0.43·n^{−2/3}, at b ≈ 0.95·n^{1/3}.
-5. Implication (PROVED). If (A) holds for all large n and all b in a density window, then F = g − H is convex on that window. Then M is an interval, and uniqueness reduces to excluding a flat piece of F (Problem 3). The proof uses only the existence of g and 10.1.
+5. Implication (PROVED). If (A) holds for all large n and all b in a density window, then F = g − H is convex on that window. If the window contains M, then M is an interval, and uniqueness reduces to excluding a flat piece of F (Problem 3). The proof uses only the existence of g and 10.1.
 6. Tight corner. For fixed b and n → ∞, E(n,b) → v_b·b^b e^{−b}/b!, where v_b is the value of the continuous game with b boxes. So (A) and (B) contain the statement that this sequence is log-convex; by quadrature it is for b ≤ 599, with a margin of about 0.084/b² (NUMERICAL).
 7. (A) is not preserved by one step of the recursion (NUMERICAL counterexample). If every child row is replaced by C°(k,·), which satisfies (A) with equality, about half of the gaps of the parent exceed the bound (by up to 12% in the bulk and 44% at b = 3), and the parent is not log-concave at the edge. The true rows satisfy (A) because they have a margin where the aligned phases of §9.5 inflate the gaps: the worst-case inflation of one step is 2 log 2 ≈ 1.39 (uniform weights), against a margin of 1/0.567 ≈ 1.76 at density 0.6914.
 
@@ -341,7 +343,7 @@ Two inequalities hold on every row tested:
 For θ in (0, 1] define V_θ by the recursion of §1 with (Σ_j (V_θ(a,j)·V_θ(d,b−1−j))^{1/θ})^θ in place of the maximum. θ = 1 gives the binomial coefficients and θ → 0 gives V. This is the ℓ^p interpolation listed among the closed routes of §9.6.
 
 1. log V_θ(n,b) is convex in θ; log Σ_b V_θ(n,b)e^{hb} is jointly convex in (θ, h); ∂_θ log V_θ is the expected total Shannon entropy of the allocation choices j (PROVED).
-2. Hence 0 ≤ Ψ_θ − Ψ ≤ 0.25·θ, and M is a single point if J_θ'' ≥ c₀ > 0 on a fixed window for a sequence θ_k → 0 (PROVED implication; the hypothesis is open).
+2. Hence 0 ≤ Ψ_θ − Ψ ≤ 0.25·θ, and M is a single point if J_θ'' ≥ c₀ > 0, with J_θ(h) = Ψ_θ(h) − log(1 + e^h) as J in §2, on a fixed window containing logit M for a sequence θ_k → 0 (PROVED implication; the hypothesis is open).
 3. At N = 160 the hardest density moves monotonically from 0.656 at θ = 0.98 to 0.694 at θ = 0, and the ratio of the gap to the binomial gap at the hardest b falls from 0.981 to 0.563. To first order in 1 − θ the hardest density is the maximiser of the split entropy of the binomial model, b/n ≈ 0.6565 at n = 500 (NUMERICAL, not covered by a referee pass).
 
 As noted in §9.6, convergence of Ψ_θ does not control curvature: heuristically a positive θ smooths Ψ at a tilt scale proportional to θ, so the trend of item 3 is not a pointwise law near rational densities.
@@ -372,4 +374,7 @@ The obstruction of §9.6 is unchanged. (I), (A), (B) and (QA) are clean conjectu
 
 ## References
 
-1. P. Ruiz Cuevas, C. Chock, B. Subercaseaux. A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting. In Computers and Games 2024, Lecture Notes in Computer Science, Springer, 2025, pp. 185–196. DOI 10.1007/978-3-031-86585-5_15. They study the finite game and a continuous variant. We found no treatment of the asymptotic hardest ratio there or elsewhere; this is not a complete literature search.
+1. P. Ruiz Cuevas, C. Chock, B. Subercaseaux. A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting. In Computers and Games 2024, Lecture Notes in Computer Science, Springer, 2025, pp. 185–196. DOI 10.1007/978-3-031-86585-5_15. They study the finite game and a continuous variant.
+2. P. Kuklinski, N. Vogel. Blind Number Sequencing. arXiv:2311.16084, 2023. The same challenge ("20 number challenge"); an optimal strategy for 20 numbers, about 21% better than equal spacing (from the abstract; the full text was not read).
+
+We found no treatment of the asymptotic hardest ratio in [1], in the abstract of [2] or elsewhere; this is not a complete literature search.
