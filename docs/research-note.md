@@ -1,6 +1,6 @@
 # The hardest box ratio in PlaceIt — reductions and an open question
 
-Halil İbrahim Ekici · draft research note, 28 November 2026. Every claim carries a status label.
+Halil İbrahim Ekici · draft research note, 28 November 2026. The mathematics was developed through close human–AI collaboration and has not yet been vetted by an independent domain expert (see §8); for that reason every claim carries a status label.
 
 Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026; Section 10 and Problems 9–11 on 8 December 2026.
 
@@ -191,11 +191,11 @@ The certificate for M relies on certified binary80 tables for n ≤ 12000, with 
 
 A Lean 4 formalization of the problem statement, the finite checks and the reduction to uniqueness is at https://github.com/Halil-Ekici/placeit-lean (commit 3941fb2).
 
-AI assistance. The proofs, certificates and code in the project archive were produced in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini), which the author set up and coordinated. Cross-checks were also run by AI models. Section 9 was produced on 4–5 December 2026 with Claude models (Claude Fable 5.2 coordinating Claude Opus agents) and checked only by further AI referee passes with independent code. Not covered by any referee pass: §9.4, parts of §9.5 items 2, 4 and 6, and the long runs behind §9.5 item 4. The data of §9 are floating-point rows for n ≤ 40000 and multiscale runs beyond. Section 10 was produced on 5–8 December 2026 in the same way; the parts not covered by a referee pass are marked there. No claim has yet been checked by a human expert.
+AI assistance. The mathematics in this note was developed through close human–AI collaboration, combining the author's direction, framing and iterative review with AI-assisted derivations, and has not yet been vetted by an independent domain expert; for that reason every claim carries a status label. The proofs, certificates and code in the project archive were worked out in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini). Cross-checks were run by AI models. Section 9 was worked out on 4–5 December 2026 with Claude models (Claude Fable 5.2 coordinating Claude Opus agents) and cross-checked by AI referee passes with independent code. Not covered by any referee pass: §9.4, parts of §9.5 items 2, 4 and 6, and the long runs behind §9.5 item 4. The data of §9 are floating-point rows for n ≤ 40000 and multiscale runs beyond. Section 10 was worked out on 5–8 December 2026 in the same way; the parts not covered by a referee pass are marked there.
 
 ## 9. Fine structure of the rows
 
-This section records what the rows look like at the scale of single entries. Nothing here settles the main question. It was added on 5 December 2026 and is less mature than §1–§8: the proofs referred to are in the project files and were checked only by AI referee passes (see §8). It explains why the question is hard, and it gives several laws that hold to high numerical precision and that any proof would have to reproduce.
+This section records what the rows look like at the scale of single entries. Nothing here settles the main question. It was added on 5 December 2026 and is less mature than §1–§8: the proofs referred to are in the project files, were cross-checked by AI referee passes and have not been vetted by an independent domain expert (see §8). It explains why the question is hard, and it gives several laws that hold to high numerical precision and that any proof would have to reproduce.
 
 Notation. The levels of row n are α_n(b) = log V(n, b+1) − log V(n, b). For log-concave rows they decrease in b. N_n(x) = #{b : α_n(b) ≥ x} is the counting function, so the mode at tilt h is N_n(−h). The normalised gap is s = n·(α_n(b−1) − α_n(b)); near density 0.6914 it is about 2.66, and uniqueness of the minimiser follows if it stays below 1/(t(1−t)) ≈ 4.68 near M in the averaged sense of 9.1.
 
@@ -284,7 +284,7 @@ Equivalent form of the target. With θ = 1/2 − ψ'/ψ, the inequality ψ' > ψ
 
 ## 10. Consecutive rows and an entropy normalisation
 
-Added on 8 December 2026 (work of 5–8 December). The caveats of §9 apply: the material was checked only by AI referee passes, and nothing here settles the main question. Rounds 1–8 of the project worked at a fixed tilt and ended at the rational resonances of §9.5; this section compares row n with row n+1 instead.
+Added on 8 December 2026 (work of 5–8 December). The caveats of §9 apply: the material was cross-checked by AI referee passes and has not been vetted by an independent domain expert, and nothing here settles the main question. Rounds 1–8 of the project worked at a fixed tilt and ended at the rational resonances of §9.5; this section compares row n with row n+1 instead.
 
 Notation. α_n(b) are the levels of §9. ℓ(x) = x log x and κ(m) = ℓ(m+1) − 2ℓ(m) + ℓ(m−1) for m ≥ 1, so κ(1) = 2 log 2 and κ(m) ≈ 1/m. C°(n,b) = nⁿ/(b^b (n−b)^{n−b}) = exp(n·H(b/n)) and E(n,b) = V(n,b)/C°(n,b) = max_p V(n,b) p^b (1−p)^{n−b}.
 

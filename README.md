@@ -6,7 +6,7 @@ The hardest box ratio in the PlaceIt game: the problem, the progress so far, and
 
 ## In one paragraph
 
-`B` numbers drawn uniformly at random without replacement from `1, …, A` arrive one by one, and each must go at once into one of `B` boxes in a row; you win if the boxes end up increasing. `P(A, B)` is the best winning probability. For each `A`, some box count `B*(A)` makes the game hardest. Does `B*(A)/A` converge? Numerically it tends to about `0.69141956`. The research archive proves (on paper, checked so far only by AI models) that the ratio approaches the set `M` of minimizers of a limiting function, and a certified computation puts `M` inside `(0.690848, 0.691988)`. If `M` is a single point, the limit exists; Lean proves this last step. Whether `M` is a single point is the open problem.
+`B` numbers drawn uniformly at random without replacement from `1, …, A` arrive one by one, and each must go at once into one of `B` boxes in a row; you win if the boxes end up increasing. `P(A, B)` is the best winning probability. For each `A`, some box count `B*(A)` makes the game hardest. Does `B*(A)/A` converge? Numerically it tends to about `0.69141956`. The research archive proves (on paper; not yet vetted by an independent domain expert) that the ratio approaches the set `M` of minimizers of a limiting function, and a certified computation puts `M` inside `(0.690848, 0.691988)`. If `M` is a single point, the limit exists; Lean proves this last step. Whether `M` is a single point is the open problem.
 
 ## Read
 
@@ -41,7 +41,7 @@ lake build
 
 ## Credits and AI use
 
-Research question and coordination: Halil İbrahim Ekici. The proofs, certificates and code in the research archive, and the Lean code here, were produced with AI models (GPT-6.2 Astra, Claude Opus 5.5, Gemini) and cross-checked by AI models. No result has yet been checked by a human expert.
+Research question, direction and review: Halil İbrahim Ekici. The mathematics was developed through close human–AI collaboration, combining the author's direction, framing and iterative review with AI-assisted derivations (GPT-6.2 Astra, Claude Opus 5.5, Gemini); the certificates, the code in the research archive and the Lean code here were written in the same way. Cross-checks were run by AI models. No result has yet been vetted by an independent domain expert; for that reason every claim carries a status label.
 
 Game reference: P. Ruiz Cuevas, C. Chock, B. Subercaseaux, *A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting*, Computers and Games 2024, Springer 2025, [doi:10.1007/978-3-031-86585-5_15](https://doi.org/10.1007/978-3-031-86585-5_15).
 

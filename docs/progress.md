@@ -1,6 +1,6 @@
 # Progress so far (as of 8 December 2026)
 
-**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive and have been checked by AI models only. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then.
+**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive; they were developed through close human–AI collaboration and have not yet been vetted by an independent domain expert. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then.
 
 Status labels follow the research note:
 
@@ -11,7 +11,7 @@ Status labels follow the research note:
 - **HEURISTIC**: a non-rigorous argument (Section 9 only).
 - **LEAN**: checked by the Lean kernel in this repository (finite computations marked `native_decide` also trust the compiled code).
 
-The PROVED and CERTIFICATE results come from research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5, Gemini). They were cross-checked by AI models, not yet by a human expert.
+The PROVED and CERTIFICATE results were developed through close human–AI collaboration, combining the author's direction, framing and iterative review with AI-assisted derivations (GPT-6.2 Astra, Claude Opus 5.5, Gemini). Cross-checks were run by AI models; no result has yet been vetted by an independent domain expert.
 
 ## 1. Framework
 
@@ -112,7 +112,7 @@ Not proved in Lean: that the recursion matches the game for all `A` (stated as `
 
 ## 9. Work since 28 November (as of 8 December 2026)
 
-Five more research rounds (4–8 December, Claude models, checked only by AI referee passes with independent code) studied the rows at the scale of single entries. **None of them proves uniqueness.** Details and status labels are in Sections 9 and 10 of the [research note](research-note.md). Nothing in this section is formalized in Lean.
+Five more research rounds (4–8 December, with Claude models; cross-checked by AI referee passes with independent code, not yet vetted by an independent domain expert) studied the rows at the scale of single entries. **None of them proves uniqueness.** Details and status labels are in Sections 9 and 10 of the [research note](research-note.md). Nothing in this section is formalized in Lean.
 
 Fine structure of the rows (note §9):
 
