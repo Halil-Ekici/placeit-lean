@@ -1,6 +1,6 @@
 # The hardest box ratio in PlaceIt — reductions and an open question
 
-Halil İbrahim Ekici · draft research note, 28 November 2026. The mathematics was developed through close human–AI collaboration and has not yet been vetted by an independent domain expert (see §8); for that reason every claim carries a status label.
+Halil İbrahim Ekici · draft research note, 28 November 2026; last revised 8 December 2026. The mathematics was developed through close human–AI collaboration and has not yet been vetted by an independent domain expert (see §8); for that reason every claim carries a status label.
 
 Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026; Section 10 and Problems 9–11 on 8 December 2026.
 
@@ -54,7 +54,7 @@ They make M_n supermultiplicative and Z_n submultiplicative.
 1. Shape limit (PROVED). g(t) = lim (1/n) log V(n, ⌊nt⌋) exists uniformly, with error O(√(log n / n)). g is concave and 0 ≤ g ≤ H.
 2. Pressure (PROVED). For h real, Ψ(h) = sup_N (1/N) log M_N(e^h) = inf_N (1/N) log Z_N(e^h) = max_t [g(t) + ht].
 3. Amplitude (PROVED). There is a universal C < ∞ with e^{−C} ≤ M_n(u)·e^{−nΨ(log u)} ≤ 1 for all n ≥ 0 and u > 0.
-4. Localization (PROVED). Put F = g − H, m = min F and M = argmin F. Then (1/n) log P(n,k) → F(k/n) uniformly, and dist(B*(n)/n, M) → 0 for every choice of minimizers. Moreover M = σ(argmin J) with J(h) = Ψ(h) − log(1+e^h), and g is differentiable at every point of M.
+4. Localization (PROVED). Put F = g − H, m = min F and M = argmin F. Then (1/n) log P(n,k) → F(k/n) uniformly, and dist(B*(n)/n, M) → 0 for every choice of minimizers. Moreover M = σ(argmin J) with J(h) = Ψ(h) − log(1+e^h) and σ(h) = e^h/(1+e^h) the logistic function, and g is differentiable at every point of M.
 5. Certified interval (CERTIFICATE). M ⊂ (0.690848, 0.691988) and −0.24384547 < m < −0.24384431. The previous interval was (0.690644, 0.692207).
 
 The interval improvement in item 5 rests on a geometric-mean recursion (PROVED). Fix 0 < t < 1 and put U(m,k) = V(m−1, k−1). Let A_m be the geometric mean of U(m, ⌊tm⌋) and U(m, ⌊tm⌋+1), with weights 1 − {tm} and {tm}. Then
@@ -73,7 +73,7 @@ Support-line form (PROVED). Let R(u) = exp Ψ(log u). Then for every u > 0
 
 Ψ is convex in h = log u, but convexity of R in u is not proved. If R is strictly convex on I_0 = [2.23465, 2.24663], the line touches R at most once and M is a single point. M contains a nondegenerate interval exactly when R = e^m(1+u) on a subinterval of I_0; then P(n, ⌊tn⌋) is exponentially flat there and g = H + m. Ruling out such an affine branch does not by itself exclude several isolated minimizers.
 
-Probabilistic form (PROVED). J(h) = lim (1/n) log E[P(n, Bin(n, σ(h)))], where σ is the logistic function. Uniqueness says J has a single global minimizer; this rules out both a flat stretch at the minimum and several separate minima.
+Probabilistic form (PROVED). J(h) = lim (1/n) log E[P(n, Bin(n, σ(h)))], where σ is the logistic function of §2. Uniqueness says J has a single global minimizer; this rules out both a flat stretch at the minimum and several separate minima.
 
 Known sufficient conditions (CONDITIONAL). Each of these implies the main result:
 - A one-sided curvature bound g(t+s) + g(t−s) − 2g(t) ≥ −Ks² for all t, s with t ± s in one interval L ⊇ M, with K < 1/(t(1−t)) (at least 4.682 on M). This makes F strictly convex on L.
@@ -150,13 +150,13 @@ The countermodels below show that the listed inequalities and averages alone do 
 | Nonnegativity of losses alone | The model d_1 = 1, d_n = 0 (n > 1) gives zero curve U(r) = (r/2)log(2r−1), whose inverse is concave. | PROVED |
 | Scalar data plus exact small rows | A model keeps the first 48 true rows, the amplitude bounds, supermultiplicativity and a mean loss ≥ 0.4037, yet R has an affine branch R(u) = q(1+u) with q = e^m. | PROVED + CERTIFICATE |
 | Loss positivity after the first positive loss | d_12 = 0 on all of I_0, because all 12 splits have child modes summing to exactly 8 = b−1. | CERTIFICATE |
-| Offset induction for a curvature bound | In the window families tried, the induction needed child-density alignment of order a^{−1/2} + d^{−1/2}, a base at every relative scale, and K ≥ 28 > 4.68. | NUMERICAL |
+| Offset induction for a curvature bound | In the window families tried, the induction needed child-density alignment of order a^{−1/2} + d^{−1/2}, a base at every relative scale, and K ≥ 28 > 4.69. | NUMERICAL |
 | Global log-convexity of P(n,·) | Fails at n = 6: P(6,1) = 1, P(6,2) = 4/5, P(6,3) = 19/30. Also Σ_b V(n,b)x^b is not real-rooted for 3 ≤ n ≤ 70 (checked exactly). | PROVED (n = 6) + CERTIFICATE |
-| Real-analyticity of R on (0, e^s) | It would make M finite. Without convexity of R it does not force a single point. | PROVED |
+| Real-analyticity of R on an open interval containing I_0 | It would make M finite (the end points of I_0 are not contact points, §2 item 5). Without convexity of R it does not force a single point. | PROVED |
 
 ## 7. Open problems
 
-The main question is whether B*(A)/A converges; Problem 1 would settle it. Problem 2 would settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need. Problems 9–11 are the conjectures of §10.
+The main question is whether B*(A)/A converges; Problems 1 and 2 would each settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need. Problems 9–11 are the conjectures of §10.
 
 1. Uniqueness. Is M = argmin(g − H) a single point? A sufficient condition: is R(u) = exp Ψ(log u) strictly convex on I_0 = [2.23465, 2.24663]?
 2. Curvature. Prove R R'' = 2R'𝓑 − λ rigorously on I_0, with λ the mean normalized loss, together with 2R'𝓑 > λ. Alternatively, prove inf_I R_N'' ≥ η > 0 for all large N.
@@ -167,9 +167,9 @@ The main question is whether B*(A)/A converges; Problem 1 would settle it. Probl
    On such a branch the boundary identity makes the left side at most the right side, so this would be a contradiction. It excludes an interval of minimizers, not isolated ones.
 4. Mode quasi-additivity. Is there D with |β_n − 1 − β_a − β_d| ≤ D for all a + d = n−1 and all maximizing degrees, uniformly for h = log u near logit M? Numerically D = 2 for n ≤ 6000. §10.6 states a sharper conjecture for a cut without a pivot.
 5. Beatty form. Is B*(n) = ⌊cn + d⌋ for all n ≥ 10, with d ≈ 0.6331? This holds for 10 ≤ n ≤ 6000 with c ∈ [0.69141915, 0.69141965] (NUMERICAL).
-6. Beatty form of the tilted modes. Prove that β_n(h) − (n + 1)Ψ'(h) is bounded for h near logit M, and that its Cesàro mean is Ψ''(h)/Ψ'(h) − 1 (numerically: β_n + 1 − (n + 1)Ψ' lies in an interval of length 1 with mean Ψ''/Ψ' ≈ 0.545).
+6. Beatty form of the tilted modes. Prove that β_n(h) − (n + 1)Ψ'(h) is bounded for h near logit M, and that its Cesàro mean is Ψ''(h)/Ψ'(h) − 1 (numerically: β_n + 1 − (n + 1)Ψ' lies in an interval of length 1 with mean 0.545, against Ψ''/Ψ' ≈ 0.544).
 7. Sign rule and saturation. Prove that the resonance at p/q has the sign of B₂({qθ(p/q)}), and that the one-sided limits of n·gap at p/q are finite, with a bound uniform in q (§9.5).
-8. Scaling limit. Prove that k(ℓ^k_b − x₀), as a function of the residue (k+1)p mod q and the count offset, converges along ln k to a solution of the map of §9.5 item 7, and that the map has a unique attracting stationary state within each basin (several stationary branches exist).
+8. Scaling limit. Prove that the scaled position k(ℓ^k_b − x₀) of §9.5 item 7, as a function of the residue (k+1)p mod q and the count offset, converges along ln k to a solution of the map of §9.5 item 7, and that the map has a unique attracting stationary state within each basin (several stationary branches exist).
 9. Interlacing. Prove (I) of §10.2: α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b) for all n and b. This would give log-concavity of every row.
 10. Entropy normalisation. Prove (A) of §10.3 for all large n, at least for densities near M: V(n,b)/C°(n,b) is log-convex in b. This would make g − H convex there and reduce uniqueness to Problem 3.
 11. Additivity across a cut. Prove (QA) of §10.6: |N_{a+d}(x) − N_a(x) − N_d(x)| ≤ 1 for all a, d and x, where N_n(x) is the number of levels of row n that are at least x. With strict log-concavity of the rows and (A) near M this would give lim B*(A)/A = max M (§10.6 item 4).
@@ -187,11 +187,11 @@ The constants below are floating-point estimates (NUMERICAL), not certificates, 
 | Mean normalized loss λ | 0.3096 (range of δ_n: [0, 0.89]) | 100 ≤ n ≤ 3000 |
 | Mode quasi-additivity constant D | 2 | n ≤ 6000 |
 
-These certificates were rerun from the project archive on 26 November 2026; the certified optima for A = 6000 and 9500 were not: exact integer DP for n ≤ 48; the interval certificate for M with its strip induction; the validated ODE enclosures for R_32'' and R_64''; the exact check of the d_12 = 0 counterexample.
+The following certificates were rerun from the project archive on 26 November 2026: exact integer DP for n ≤ 48; the interval certificate for M with its strip induction; the validated ODE enclosures for R_32'' and R_64''; the exact check of the d_12 = 0 counterexample. The certified optima for A = 6000 and 9500 were not rerun.
 
 The certificate for M relies on certified binary80 tables for n ≤ 12000, with a proved error factor of 1 + 10^{−8}. Code and outputs are available on request.
 
-A Lean 4 formalization of the problem statement, the finite checks and the reduction to uniqueness is at https://github.com/Halil-Ekici/placeit-lean (commit 3941fb2).
+A Lean 4 formalization of the problem statement and the finite checks, with a proof that localization and uniqueness imply the limit (localization is stated, not proved, in Lean), is at https://github.com/Halil-Ekici/placeit-lean (commit 3941fb2).
 
 AI assistance. The mathematics in this note was developed through close human–AI collaboration, combining the author's direction, framing and iterative review with AI-assisted derivations, and has not yet been vetted by an independent domain expert; for that reason every claim carries a status label. The proofs, certificates and code in the project archive were worked out in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini). Cross-checks were run by AI models. Section 9 was worked out on 4–5 December 2026 with Claude models (Claude Fable 5.2 coordinating Claude Opus agents) and cross-checked by AI referee passes with independent code. Not covered by any referee pass: §9.4, parts of §9.5 items 2, 4 and 6, and the long runs behind §9.5 item 4. The data of §9 are floating-point rows for n ≤ 40000 and multiscale runs beyond. Section 10 was worked out on 5–8 December 2026 in the same way; the parts not covered by a referee pass are marked there.
 
@@ -199,7 +199,7 @@ AI assistance. The mathematics in this note was developed through close human–
 
 This section records what the rows look like at the scale of single entries. Nothing here settles the main question. It was added on 5 December 2026 and is less mature than §1–§8: the proofs referred to are in the project files, were cross-checked by AI referee passes and have not been vetted by an independent domain expert (see §8). It explains why the question is hard, and it gives several laws that hold to high numerical precision and that any proof would have to reproduce.
 
-Notation. The levels of row n are α_n(b) = log V(n, b+1) − log V(n, b). For log-concave rows they decrease in b. N_n(x) = #{b : α_n(b) ≥ x} is the counting function, so the mode at tilt h is N_n(−h). The normalised gap is s = n·(α_n(b−1) − α_n(b)); near density 0.6914 it is about 2.66, and uniqueness of the minimiser follows if it stays below 1/(t(1−t)) ≈ 4.68 near M in the averaged sense of 9.1.
+Notation. The levels of row n are α_n(b) = log V(n, b+1) − log V(n, b). For log-concave rows they decrease in b. N_n(x) = #{b : α_n(b) ≥ x} is the counting function, so the mode at tilt h is N_n(−h). The normalised gap is s = n·(α_n(b−1) − α_n(b)); near density 0.6914 it is about 2.66, and uniqueness of the minimiser follows if it stays below 1/(t(1−t)) ≈ 4.69 near M in the averaged sense of 9.1.
 
 ### 9.1 An almost-everywhere criterion (PROVED)
 
@@ -209,37 +209,37 @@ Notation. The levels of row n are α_n(b) = log V(n, b+1) − log V(n, b). For l
 
 Hence M is a single point as soon as liminf_n Var_n(h)/n > σ(h)(1 − σ(h)) for Lebesgue-almost every h in an interval containing logit M. Tilts in a null set, in particular single resonant tilts, play no role.
 
-### 9.2 Exact one-step structure (PROVED)
+### 9.2 Exact one-step structure (PROVED; conditional where stated)
 
 For a split a + d = n − 1 let W_a(c) = max_j V(a, j)V(d, c − j), with merged levels m^a_c = log W_a(c+1) − log W_a(c) and posterior weights q_a(c) = W_a(c)/Σ_{a'} W_{a'}(c). Item 1, and every statement below that reads merged levels as child levels, assumes that the child rows are log-concave (certified for n ≤ 400, conjectured in general; §10.2, §10.6).
 
 1. Merge. The level list of W_a is the sorted union of the level lists of rows a and d; counting functions add.
 2. Parent level. α_n(c+1) = log((c+1)/(c+2)) + log Σ_a q_a(c) e^{m^a_c}. Each parent level is a weighted average of one selected child level per split, plus a fixed shift.
-3. Gap identity. With r_a = e^{m^a_{b−1}} and 1 − γ_a = e^{m^a_b − m^a_{b−1}}: r_n(b+1)/r_n(b) · b(b+2)/(b+1)² = E_q[r²(1 − γ)]/(E_q r)². Consequently the parent gap is at most a posterior average of the merged gaps at the same index.
+3. Gap identity. Fix b ≥ 1 and put r_a = e^{m^a_{b−1}}, 1 − γ_a = e^{m^a_b − m^a_{b−1}} and r_n(b) = e^{α_n(b)}; E_q is the average over the splits a with weights q_a(b−1). Then r_n(b+1)/r_n(b) · b(b+2)/(b+1)² = E_q[r²(1 − γ)]/(E_q r)². Consequently the parent gap α_n(b) − α_n(b+1) is at most an average of the merged gaps m^a_{b−1} − m^a_b, one index lower, with weights proportional to q_a(b−1)·r_a².
 4. Neutrality. Suppose that on a level interval the children satisfy N_a = ⌊X_a⌋, N_d = ⌊Y_a⌋ with X_a + Y_a = S the same for every split. Then the parent level at index c+1 equals log((c+1)/(c+2)) + log[∫₀¹ e^{S⁻¹(c+1+u)} du − ∫ e^x Δ_c dx], where Δ_c(x) = Σ_a q_a(c)·1[{X_a} > {S}] − (1 − {S}) is a weighted discrepancy of the phases {X_a}. If the phases equidistribute, the parent is a phase-free function of the index.
 5. Marginal stability. In the norm ∫|N − N'| dx (equivalently the sum over indices of level differences) the parent step is a contraction with constant exactly 1; a common re-tilt attains it. The phase discrepancy is O((log n)²/n) in L¹(dx) but of order 1/q in sup norm at levels of rational density p/q.
 
 6. Selection rule (for exactly Beatty children with a common ψ and constant θ). Put κ_a = (a+1)/(n+1), v_c = (c+1+2θ)/(n+1) and φ_a(c) = {(a+1)v_c − θ}. The merged element m^a_c comes from row a exactly when φ_a(c) > 1 − κ_a, and exactly half of the ordered splits select their own row. In level coordinates the parent deviation is the mean over splits of one selected child deviation, plus the Beatty source, plus a remainder that is a dipole inside clusters of nearly coincident levels.
-7. Comparison principle (clean model: uniform split weights and the arithmetic mean of the merged levels). If two solutions satisfy ℓ^k_j ≤ L^k_j + δ for all k < n₀, the same holds for all n ≥ n₀, provided both solutions use the same top level ℓ^n_0. A uniform shift is preserved exactly, so the principle gives no contraction. NUMERICAL: one clean step reproduces the exact parent to 7·10⁻⁵ parent gaps at n = 3000.
+7. Comparison principle (clean model: uniform split weights and the arithmetic mean of the merged levels). If two solutions, with levels ℓ^k_j and L^k_j in row k, satisfy ℓ^k_j ≤ L^k_j + δ for all k < n₀, the same holds for all n ≥ n₀, provided both solutions use the same top level ℓ^n_0. A uniform shift is preserved exactly, so the principle gives no contraction. NUMERICAL: one clean step reproduces the exact parent to 7·10⁻⁵ parent gaps at n = 3000.
 8. Tree form. V(n, b) is the maximum over adaptive allocations of E_T Π_{v∈S} (m_v/k_v), where T is a random binary search tree on n nodes, S is the ancestor-closed set of nodes that receive budget, m_v is the size of the subtree at v and k_v the budget inside it. With a sum over allocations in place of the maximum the value is the binomial coefficient.
 
 Consequence: no induction over n at a fixed tilt can gain anything by itself. The free direction is a change of the limit density.
 
 ### 9.3 Beatty form of the rows (NUMERICAL, n ≤ 40000)
 
-Let Z_n(x) be the piecewise-linear interpolation of the counting function with Z_n(α_n(b)) = b + 1. At every non-resonant level x in the density range [0.64, 0.745],
+Let Ñ_n(x) be the piecewise-linear interpolation of the counting function N_n with Ñ_n(α_n(b)) = b + 1. At every non-resonant level x in the density range [0.64, 0.745],
 
-    Z_n(x) = (n + 1)·ψ(x) − θ(x) + O(10⁻⁵),   θ = 1/2 − Ψ''/Ψ',
+    Ñ_n(x) = (n + 1)·ψ(x) − θ(x) + O(10⁻⁵),   θ = 1/2 − Ψ''/Ψ',
 
 with ψ(x) = Ψ'(−x). Equivalently the tilted mode is β_n(h) = ⌊(n + 1)Ψ'(h) − θ(h)⌋ for all n ≤ 20000, and inside one row the continuous vertices of the two children add up to the same value for every split (spread 2·10⁻⁴). Near density 0.6914, θ ≈ −0.044.
 
-Residual. After removing every component of the form (k+1)C(x) − Θ(x) + G(x)/(k+1) shared by rows of comparable size, the deviation r_a of row a at its own levels satisfies (a+1)·rms r_a ≈ 0.1–0.5 for 10 ≤ a ≤ 39999 at non-resonant densities. About 70% of it is a smooth function of the row's own Beatty phase. Row by row it is correlated with the one-step source of 9.5 computed for ideal children (correlation 0.74–0.99 at rationals once n ≳ q², about 0.4–0.97 at generic densities, depending on the nearest rational), with a regression factor 0.2–0.9 at generic densities and 0.5–1.05 at rationals. Reading (HEURISTIC): the fine deviation of a row from the Beatty form is the near field of the rationals with q² of the order of the row size.
+Residual. After removing every component of the form (k+1)f₁(x) − f₀(x) + f₂(x)/(k+1) shared by rows of comparable size, the deviation r_a of row a at its own levels satisfies (a+1)·rms r_a ≈ 0.1–0.5 for 10 ≤ a ≤ 39999 at non-resonant densities. About 70% of it is a smooth function of the row's own Beatty phase. Row by row it is correlated with the one-step source of 9.5 computed for ideal children (correlation 0.74–0.99 at rationals once n ≳ q², about 0.4–0.97 at generic densities, depending on the nearest rational), with a regression factor 0.2–0.9 at generic densities and 0.5–1.05 at rationals. Reading (HEURISTIC): the fine deviation of a row from the Beatty form is the near field of the rationals with q² of the order of the row size.
 
 Heuristic derivation. If the children are Beatty with parameters (ψ, θ), the merged continuous count is (n + 1)ψ − 2θ. Averaging over the splits adds 1/2, and the shift log((c+1)/(c+2)) removes Ψ''/Ψ' counts. Self-consistency gives θ = 1/2 − Ψ''/Ψ'. This holds for every ψ: the recursion does not determine ψ at this level.
 
 ### 9.4 Two laws that follow (NUMERICAL, n ≤ 20000, generic tilts in [0.62, 0.98])
 
-With R(u) = exp Ψ(log u), K_n = M_n/Rⁿ, τ = Ψ', v = Ψ'':
+With R(u) = exp Ψ(log u), τ = Ψ', v = Ψ'':
 
 1. Amplitude. With c_n(h) = 2 log M_n(e^h) − log M_2n(e^h), the limit c_∞(h) = lim c_n(h) exists, equals log R'(e^h) to 10⁻⁷, and n(c_n − c_∞) = −(1/(2v))(ρ_n² − 1/12), where ρ_n is the distance from the continuous vertex of row n to the nearest integer. For h in [0.80408, 0.80945], which covers log I_0 of §3, c_∞ is strictly increasing with slope 0.2345. (Strict monotonicity of c_∞ on an interval is equivalent to strict convexity of R there, given c_n → log R'.)
 2. Mean Bellman loss. λ = (R'²/2)·(1/(12v) + v/τ²), within 10⁻³ of the measured value (0.30966 against 0.30968 at h = 0.8068). Together with the curvature identity of §5 this is a quadratic equation for Ψ'' in terms of 𝓑; its larger root reproduces the measured Ψ'' to 10⁻³.
@@ -257,18 +257,18 @@ At a level of density p/q the child phases lie on a lattice of q points and the 
    with |D_∞| ≤ (1 + ln 4q)/(4q²) and, at the parent's own levels, far-field tail (B₂({qθ})/q²)·ln((μ + 1)/μ). Here B₂ is the second Bernoulli polynomial. The bound holds for the limit; at finite n it holds only once n is large compared with q² (for n ≲ q² the one-step displacement can be more than ten times larger).
    A bound valid for every n ≥ 8 and every density (PROVED, same hypotheses): |D(n, v)| ≤ Σ K_q^{(n)}((n+1)(v − p/q)) + O(ln n/n), where the sum runs once over each reduced fraction p/q = round(mv)/m with m ≤ (n+1)/4, and K_q^{(n)}(μ) ≤ ((n+1)/n)·min{(ln(4πq) + 11)/(6q²) + 0.095/q², π/(6q²·dist(0, [μ, μ+1]))}. The large values at n ≲ q² come from neighbouring rationals. The sum of the sources over dyadic scales is finite at every density v with Σ_m ln(4πm)·ln⁺(1/‖mv‖)/m² < ∞, which holds for almost every v; at rationals the bound diverges, and so does the sum of |D| for generic θ. The bound is loose (a factor 3–80 in tests) and does not see the sign.
 2. Sign rule (NUMERICAL; the one-step far-field source has this sign by item 1, but that the accumulated drift follows it is not proved). The gaps near p/q grow (bad sign) exactly when B₂({qθ}) > 0, that is when qθ is within 1/2 − 1/√12 ≈ 0.2113 of an integer. Checked on all 73 rationals with q ≤ 40 and density in (0.616, 0.766): 69 agree; the four exceptions have |B₂({qθ})| ≤ 0.011.
-3. Strength. The drift of the normalised gap is ds/d ln n ≈ 4.5·B₂({qθ})/q² (constant between 3.6 and 5.3; fitted exponent 2.08 for q ≥ 15). In the linear reduced recursion the relative gap G obeys G = σ + 2∫σ d ln n (PROVED), so the rate at a fixed distance from the rational point is twice the mean source at the inner edge: the rate is a near-field quantity and the far-field tail of item 1 only adds a bounded profile. The mean source of the j-th gap built from data above the rational point is Λ_j·B₂/q² to leading order in 1/q, with Λ₁ = 3 ln(4/3), Λ₂ = 9 ln 3 − 14 ln 2 and ΣΛ_j = 2 ln 2 (pointwise limit PROVED, the average for j = 1 NUMERICAL). This gives the parameter-free size K = 2Λ₁s ≈ 4.7 at s ≈ 2.7, against the fitted 4.83; the data cannot distinguish K ∝ s from K constant.
+3. Strength. The drift of the normalised gap is ds/d ln n ≈ 4.5·B₂({qθ})/q² (constant between 3.6 and 5.3; fitted exponent 2.08 for q ≥ 15). In the linear reduced recursion the relative gap Γ obeys Γ = ξ + 2∫ξ d ln n, where ξ is the source (PROVED), so the rate at a fixed distance from the rational point is twice the mean source at the inner edge: the rate is a near-field quantity and the far-field tail of item 1 only adds a bounded profile. The mean source of the j-th gap built from data above the rational point is Λ_j·B₂/q² to leading order in 1/q, with Λ₁ = 3 ln(4/3), Λ₂ = 9 ln 3 − 14 ln 2 and ΣΛ_j = 2 ln 2 (pointwise limit PROVED, the average for j = 1 NUMERICAL). This gives the parameter-free size K = 2Λ₁s ≈ 4.7 at s ≈ 2.7, against the fitted 4.83; the data cannot distinguish K ∝ s from K constant.
 4. Saturation. Followed to n = 10¹⁴–10¹⁸ with a multiscale solver (the exact recursion with interpolation of large children inside their residue class; checked against exact rows up to n = 40000 to 1.6·10⁻³), all 31 rationals examined stop drifting, including 1/2, 1/3, 1/4, 2/5, 3/5, 4/5, 5/6 and 3/7. At 2/3 the gap tends to 3.44 below and 4.08 above the rational point (background 2.75; the binomial value there is 4.5); at 3/4 to 2.95 and 3.21. No rational shows growth linear in n, which would be a corner of g.
-5. Feedback law. Let s_L be the gap on the lower-density side of the rational point and u_L = {q(1/2 − 1/(t·s_L))}. For q ≥ 11 and n ≳ 2·10⁵, ds_L/d ln n = K·B₂(u_L)/q² with K ≈ 4.83 (at n ≤ 4·10⁴ the one-sided gaps do not follow it: wrong sign at 13/19, 16/23 and 25/36, two to four times faster at 8/11 and 13/20); integrated from n = 2·10⁵ it reproduces s_L to 0.0015 over nine to ten decades. The drift moves u_L to a stable zero and stops there, so the one-sided change of the gap is at most about 2.1/q. For q ≤ 7 this law is only qualitative: the zero depends on p/q (0.190–0.203) and the approach to it is up to three times faster or slower. The upper side is determined by the lower side.
+5. Feedback law. Let s_L be the gap on the lower-density side of the rational point, t = p/q, and u_L = {q(1/2 − 1/(t·s_L))}. For q ≥ 11 and n ≳ 2·10⁵, ds_L/d ln n = K·B₂(u_L)/q² with K ≈ 4.83 (at n ≤ 4·10⁴ the one-sided gaps do not follow it: wrong sign at 13/19, 16/23 and 25/36, two to four times faster at 8/11 and 13/20); integrated from n = 2·10⁵ it reproduces s_L to 0.0015 over nine to ten decades. The drift moves u_L to a stable zero and stops there, so the one-sided change of the gap is at most about 2.1/q. For q ≤ 7 this law is only qualitative: the zero depends on p/q (0.190–0.203) and the approach to it is up to three times faster or slower. The upper side is determined by the lower side.
 6. Inside the certified interval of §2 the smallest denominators are 55, 68, 81, 94, 107, 120. By the sign rule 47/68 and 65/94 have the bad sign. The predicted drift is at most 1.5·10⁻⁴ per unit of ln n, and the predicted total change of the gap at any of them is below 0.04 on the lower side.
-7. Scaling limit at a rational (clean model; PROVED in the form: any limit satisfying a scaling hypothesis and a count bound solves the map below; existence of the limit is not proved; tested NUMERICALLY). With ρ_k = (k+1)p mod q, count offset w = b + 1 − (k+1)p/q and scaled position X_k(w) = k(ℓ^k_b − x₀), the near field satisfies
+7. Scaling limit at a rational (clean model; PROVED in the form: any limit satisfying a scaling hypothesis and a count bound solves the map below; existence of the limit is not proved; tested NUMERICALLY). With ρ_k = (k+1)p mod q, count offset w = b + 1 − (k+1)p/q and scaled position X_k(w) = k(ℓ^k_b − x₀), where ℓ^k_b are the levels of row k, x₀ is the level of density p/q and t = p/q, the near field satisfies
 
        X_T(ρ, w) = −1/t + ∫₀¹ dα (1/q) Σ_{ρ_a} Sel_{w−1}[X_{T+ln α}(ρ_a, ·)/α ⊎ X_{T+ln(1−α)}(ρ − ρ_a, ·)/(1−α)],   T = ln n,
 
-   where Sel_M is the element of the sorted union whose merged count offset is M. Iterated in T, without simulating rows, this map reproduces the long runs: the saturated gaps at 2/3, 3/4, 4/5, 5/6 and 1/3 to 10⁻³–10⁻⁴ (3.4357 and 4.0806 at 2/3), the drift rates to about 1% for q ≤ 7 (1–10% low for q = 11–13), the approach exponents (0.354 against 0.360 at 2/3) and the stopping phases. An independent solver confirms the values at 2/3 and 3/4 to 2·10⁻⁴. The saturated state is an attracting fixed point of the map, reached at 2/3 from initial far-field gaps between about 2.75 and 4.5; initial gaps near 2.0–2.2 lead to a second stationary state (1.96, 2.01), the next branch of the phase; the mismatch at the rational point is absorbed by a boundary layer on the first two levels below it. The map is order-preserving (PROVED), so stationary sub- and super-solutions would give a rigorous cap; none has been found.
+   where Sel_y is the element of the sorted union whose merged count offset is y. Iterated in T, without simulating rows, this map reproduces the long runs: the saturated gaps at 2/3, 3/4, 4/5, 5/6 and 1/3 to 10⁻³–10⁻⁴ (3.4357 and 4.0806 at 2/3), the drift rates to about 1% for q ≤ 7 (1–10% low for q = 11–13), the approach exponents (0.354 against 0.360 at 2/3) and the stopping phases. An independent solver confirms the values at 2/3 and 3/4 to 2·10⁻⁴. The saturated state is an attracting fixed point of the map, reached at 2/3 from initial far-field gaps between about 2.75 and 4.5; initial gaps near 2.0–2.2 lead to a second stationary state (1.96, 2.01), the next branch of the phase; the mismatch at the rational point is absorbed by a boundary layer on the first two levels below it. The map is order-preserving (PROVED), so stationary sub- and super-solutions would give a rigorous cap; none has been found.
 8. Accumulation at generic densities (NUMERICAL, negative). The one-step sources superpose linearly over rationals, but their accumulation through the averaged kernel of item 3 does not describe the true rows between n = 5000–10000 and n = 40000 (for window-mean gaps the correlations are at most about 0.3–0.5 depending on the treatment of θ and the window, with slopes 0.06–0.6, and the predicted signal at generic windows is 4–15 times smaller than the measured change). With a window edge on 11/16 the predicted change is +2.5·10⁻⁴ and the measured one −3·10⁻⁵; that prediction is entirely the displacement of the single level at the rational point, a shift of the count, not a drift of the gap. Reading (HEURISTIC): the selection of 9.2 item 6 is deterministic, its effect is of first order, and for children of size below √n the linearised formula is invalid. This is consistent with item 5: the K·B₂/q² law sets in only near n = 2·10⁵.
 
-So the second derivative of g is not continuous: numerically it has a jump or cusp at every rational density, of size decreasing with the denominator. This is consistent with two further numerical observations: the higher cumulants of the tilted rows grow near rational tilted densities, and the zeros of Z_n approach the positive real axis at distance of order n^{−1/2}.
+So the second derivative of g is not continuous: numerically it has a jump or cusp at every rational density, of size decreasing with the denominator. This is consistent with two further numerical observations: the higher cumulants of the tilted rows grow near rational tilted densities, and the zeros of the polynomials Z_n(u) of §2 approach the positive real axis at distance of order n^{−1/2}.
 
 ### 9.6 What a proof would need
 
@@ -340,13 +340,13 @@ Two inequalities hold on every row tested:
 
 ### 10.5 Temperature interpolation
 
-For θ in (0, 1] define V_θ by the recursion of §1 with (Σ_j (V_θ(a,j)·V_θ(d,b−1−j))^{1/θ})^θ in place of the maximum. θ = 1 gives the binomial coefficients and θ → 0 gives V. This is the ℓ^p interpolation listed among the closed routes of §9.6.
+For ω in (0, 1] define V_ω by the recursion of §1 with (Σ_j (V_ω(a,j)·V_ω(d,b−1−j))^{1/ω})^ω in place of the maximum. ω = 1 gives the binomial coefficients and ω → 0 gives V. This is the ℓ^p interpolation listed among the closed routes of §9.6.
 
-1. log V_θ(n,b) is convex in θ; log Σ_b V_θ(n,b)e^{hb} is jointly convex in (θ, h); ∂_θ log V_θ is the expected total Shannon entropy of the allocation choices j (PROVED).
-2. Hence 0 ≤ Ψ_θ − Ψ ≤ 0.25·θ, and M is a single point if J_θ'' ≥ c₀ > 0, with J_θ(h) = Ψ_θ(h) − log(1 + e^h) as J in §2, on a fixed window containing logit M for a sequence θ_k → 0 (PROVED implication; the hypothesis is open).
-3. At N = 160 the hardest density moves monotonically from 0.656 at θ = 0.98 to 0.694 at θ = 0, and the ratio of the gap to the binomial gap at the hardest b falls from 0.981 to 0.563. To first order in 1 − θ the hardest density is the maximiser of the split entropy of the binomial model, b/n ≈ 0.6565 at n = 500 (NUMERICAL, not covered by a referee pass).
+1. log V_ω(n,b) is convex in ω; log Σ_b V_ω(n,b)e^{hb} is jointly convex in (ω, h); ∂_ω log V_ω is the expected total Shannon entropy of the allocation choices j (PROVED).
+2. Hence 0 ≤ Ψ_ω − Ψ ≤ 0.25·ω, and M is a single point if J_ω'' ≥ c₀ > 0, with J_ω(h) = Ψ_ω(h) − log(1 + e^h) as J in §2, on a fixed window containing logit M for a sequence ω_k → 0 (PROVED implication; the hypothesis is open).
+3. At N = 160 the hardest density moves monotonically from 0.656 at ω = 0.98 to 0.694 at ω = 0, and the ratio of the gap to the binomial gap at the hardest b falls from 0.981 to 0.563. To first order in 1 − ω the hardest density is the maximiser of the split entropy of the binomial model, b/n ≈ 0.6565 at n = 500 (NUMERICAL, not covered by a referee pass).
 
-As noted in §9.6, convergence of Ψ_θ does not control curvature: heuristically a positive θ smooths Ψ at a tilt scale proportional to θ, so the trend of item 3 is not a pointwise law near rational densities.
+As noted in §9.6, convergence of Ψ_ω does not control curvature: heuristically a positive ω smooths Ψ at a tilt scale proportional to ω, so the trend of item 3 is not a pointwise law near rational densities.
 
 ### 10.6 Additivity of the tilted modes across a cut
 
@@ -374,7 +374,7 @@ The obstruction of §9.6 is unchanged. (I), (A), (B) and (QA) are clean conjectu
 
 ## References
 
-1. P. Ruiz Cuevas, C. Chock, B. Subercaseaux. A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting. In Computers and Games 2024, Lecture Notes in Computer Science, Springer, 2025, pp. 185–196. DOI 10.1007/978-3-031-86585-5_15. They study the finite game and a continuous variant.
-2. P. Kuklinski, N. Vogel. Blind Number Sequencing. arXiv:2311.16084, 2023. The same challenge ("20 number challenge"); an optimal strategy for 20 numbers, about 21% better than equal spacing (from the abstract; the full text was not read).
+1. P. Ruiz Cuevas, C. Chock, B. Subercaseaux. A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting. In Computers and Games 2024, Lecture Notes in Computer Science, vol. 15550, Springer, 2025, pp. 185–196. DOI 10.1007/978-3-031-86585-5_15. They study the finite game and a continuous variant.
+2. P. Kuklinski, N. Vogel. Blind Number Sequencing. arXiv:2311.16084, 2023. The TikTok challenge on which PlaceIt is based ("20 number challenge"); an optimal strategy for 20 numbers, about 21% better than equal spacing (from the abstract; the full text was not read).
 
 We found no treatment of the asymptotic hardest ratio in [1], in the abstract of [2] or elsewhere; this is not a complete literature search.
