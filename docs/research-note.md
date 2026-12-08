@@ -2,7 +2,7 @@
 
 Halil İbrahim Ekici · draft research note, 28 November 2026. Every claim carries a status label.
 
-Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026; Section 10 and Problems 9–10 on 8 December 2026.
+Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026; Section 10 and Problems 9–11 on 8 December 2026.
 
 ## Abstract
 
@@ -14,7 +14,7 @@ What we can prove:
 - The pressure has a Riccati formulation with computable truncations. For two truncations we certify strict convexity on the relevant interval.
 - An exact boundary identity holds with no extra hypotheses.
 
-We also record countermodels that rule out several natural proof strategies, and precise open problems. Section 9 describes the fine structure of the rows (Beatty form, rational resonances and their saturation), mostly numerically; it does not settle the question. Section 10 compares consecutive rows: a proved monotonicity of P, a conjectured interlacing of the rows and two conjectured inequalities for an entropy normalisation of V, one of which would make g − H convex.
+We also record countermodels that rule out several natural proof strategies, and precise open problems. Section 9 describes the fine structure of the rows (Beatty form, rational resonances and their saturation), mostly numerically; it does not settle the question. Section 10 compares consecutive rows: a proved monotonicity of P, a conjectured interlacing of the rows and two conjectured inequalities for an entropy normalisation of V, one of which would make g − H convex. It also states a conjectured additivity of the tilted modes across a cut (§10.6); with strict log-concavity of the rows and the entropy inequality near M it would settle the main question through a conditional result of §3.
 
 Status labels. PROVED means a complete proof exists in the project archive. CONDITIONAL means proved under stated hypotheses. CERTIFICATE means a finite computation with outward-rounded or exact arithmetic. NUMERICAL means floating-point evidence only. HEURISTIC, used in §9 and §10 only, marks a non-rigorous argument.
 
@@ -156,20 +156,21 @@ The countermodels below show that the listed inequalities and averages alone do 
 
 ## 7. Open problems
 
-The main question is whether B*(A)/A converges; Problem 1 would settle it. Problem 2 would settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need. Problems 9–10 are the conjectures of §10.
+The main question is whether B*(A)/A converges; Problem 1 would settle it. Problem 2 would settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need. Problems 9–11 are the conjectures of §10.
 
 1. Uniqueness. Is M = argmin(g − H) a single point? A sufficient condition: is R(u) = exp Ψ(log u) strictly convex on I_0 = [2.23465, 2.24663]?
 2. Curvature. Prove R R'' = 2R'𝓑 − λ rigorously on I_0, with λ the mean normalized loss, together with 2R'𝓑 > λ. Alternatively, prove inf_I R_N'' ≥ η > 0 for all large N.
 3. No affine branch. Suppose R(v) = q(1+v) with q = e^m on an open interval J. Take u < U in J, ε = (U−u)/(1+U), and Abel means A_η(w) = ηΣ_{n≥1} d_n(w)R(w)^{1−n}(1−η)^{n−1}. Show that the true split structure forces
        q [ sum_{n≥0} M_n(u)/(q(1+U))^n − q/ε ] > ∫_0^1 t A_{εt}(u + (1−t)(U−u)) dt.
    On such a branch the boundary identity makes the left side at most the right side, so this would be a contradiction. It excludes an interval of minimizers, not isolated ones.
-4. Mode quasi-additivity. Is there D with |β_n − 1 − β_a − β_d| ≤ D for all a + d = n−1 and all maximizing degrees, uniformly for h = log u near logit M? Numerically D = 2 for n ≤ 6000.
+4. Mode quasi-additivity. Is there D with |β_n − 1 − β_a − β_d| ≤ D for all a + d = n−1 and all maximizing degrees, uniformly for h = log u near logit M? Numerically D = 2 for n ≤ 6000. §10.6 states a sharper conjecture for a cut without a pivot.
 5. Beatty form. Is B*(n) = ⌊cn + d⌋ for all n ≥ 10, with d ≈ 0.6331? This holds for 10 ≤ n ≤ 6000 with c ∈ [0.69141915, 0.69141965] (NUMERICAL).
 6. Beatty form of the tilted modes. Prove that β_n(h) − (n + 1)Ψ'(h) is bounded for h near logit M, and that its Cesàro mean is Ψ''(h)/Ψ'(h) − 1 (numerically: β_n + 1 − (n + 1)Ψ' lies in an interval of length 1 with mean Ψ''/Ψ' ≈ 0.545).
 7. Sign rule and saturation. Prove that the resonance at p/q has the sign of B₂({qθ(p/q)}), and that the one-sided limits of n·gap at p/q are finite, with a bound uniform in q (§9.5).
 8. Scaling limit. Prove that k(ℓ^k_b − x₀), as a function of the residue (k+1)p mod q and the count offset, converges along ln k to a solution of the map of §9.5 item 7, and that the map has a unique attracting stationary state within each basin (several stationary branches exist).
 9. Interlacing. Prove (I) of §10.2: α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b) for all n and b. This would give log-concavity of every row.
 10. Entropy normalisation. Prove (A) of §10.3 for all large n, at least for densities near M: V(n,b)/C°(n,b) is log-convex in b. This would make g − H convex there and reduce uniqueness to Problem 3.
+11. Additivity across a cut. Prove (QA) of §10.6: |N_{a+d}(x) − N_a(x) − N_d(x)| ≤ 1 for all a, d and x, where N_n(x) is the number of levels of row n that are at least x. With strict log-concavity of the rows and (A) near M this would give lim B*(A)/A = max M (§10.6 item 4).
 
 ## 8. Numerical data and verification
 
@@ -345,9 +346,29 @@ For θ in (0, 1] define V_θ by the recursion of §1 with (Σ_j (V_θ(a,j)·V_θ
 
 As noted in §9.6, convergence of Ψ_θ does not control curvature: heuristically a positive θ smooths Ψ at a tilt scale proportional to θ, so the trend of item 3 is not a pointwise law near rational densities.
 
-### 10.6 State
+### 10.6 Additivity of the tilted modes across a cut
 
-The obstruction of §9.6 is unchanged. (I), (A) and (B) are clean one-sided conjectures with margins of order one in most of the row, but their proofs by induction meet the same need: control of the split posteriors at relative order 1/n. Further closed routes: a one-step induction for (I) on the class 𝒞, or for (A) on any class containing C°; exact balance of the counting functions k ↦ N_k(x) (pair sums take three values at about half of the levels tested); a bounded "lever defect" (n+1)·rise/gap − (b+1) (it reaches ±80 near densities 1/2 and 2/3 at n ≈ 2000); the bound of 10.3 item 3.
+Added later on 8 December 2026. N_n(x) = #{b : α_n(b) ≥ x} is the counting function of §9; for a log-concave row, N_n(−h) is the largest degree maximising V(n,b)e^{hb}. All rows with n ≤ 400 are strictly log-concave (CERTIFICATE, exact integer arithmetic, one AI run).
+
+Conjecture (QA). For all a, d ≥ 0 and all real x: |N_{a+d}(x) − N_a(x) − N_d(x)| ≤ 1.
+
+This is the mode quasi-additivity of §3 and Problem 4 for a cut without a pivot (rows a, d and a+d instead of a, d and a+d+1), with the constant 1, at every tilt and for every pair of rows.
+
+1. Evidence. No violation for a + d ≤ 400 (CERTIFICATE, one run by an AI referee: exact integer rows, levels compared in double precision with an exact integer comparison whenever two levels differ by less than 10⁻⁹), nor for a + d ≤ 2001 in floating point (NUMERICAL, not covered by a referee pass). The values −1, 0 and 1 all occur (NUMERICAL). With the pivot, N_{a+d+1} − N_a − N_d takes the four values −1, 0, 1, 2 over all tilts; the value 2 occurs only at densities above 0.73, where θ > 0 (NUMERICAL, not covered by a referee pass).
+2. Equivalent forms (PROVED). Let m_0 ≥ m_1 ≥ … be the sorted union of the level lists of rows a and d, and W(c) = max_j V(a,j)V(d,c−j), the lower cut of §2. For log-concave rows (QA) is equivalent to each of:
+   (i) m_{c+1} ≤ α_{a+d}(c) ≤ m_{c−1} for all c;
+   (ii) V(n,c+1)·W(c−1) ≤ V(n,c)·W(c) and V(n,c)·W(c+2) ≤ V(n,c+1)·W(c+1), with n = a+d;
+   (iii) log M_{a+d}(e^h) − log M_a(e^h) − log M_d(e^h) is 1-Lipschitz in h.
+   By §2 the function in (iii) takes values in [0, 2C], so the proved cut and amplitude bounds are an integrated form of (QA). In (ii), row a+d lies between two shifts of the max-convolution of rows a and d in the likelihood-ratio order; no equality occurs for n ≤ 400.
+3. Consequences (PROVED from (QA) for strictly log-concave rows). N_k + 1 is subadditive and N_k − 1 superadditive in k, so ψ(x) = lim N_k(x)/k exists for every x and |N_k(x) − k·ψ(x)| ≤ 1 for all k ≥ 1. A jump of ψ at x would force a number of levels of row k equal to x that grows linearly in k, so ψ is continuous. Hence Ψ is C¹ with Ψ'(h) = ψ(−h), g has no affine piece, and log M_k(e^h) − kΨ(h) is 1-Lipschitz in h. (The Fekete step for the pivot form is in the project archive, where C¹ was obtained from a flatness hypothesis instead of strict log-concavity.) Conditionally on (QA), the floating-point rows k ≤ 2001 give M ⊂ [0.690926, 0.691600] (NUMERICAL, not covered by a referee pass).
+4. Reduction (PROVED implication into the conditional result of §3; one AI referee pass; the conditional result itself is in the project archive). For strictly log-concave rows (QA) gives the mode quasi-additivity of §3 with D ≤ 4, for every tilt, every n and every choice of maximisers. (QA) and (A) of 10.3, the latter for all large n and all densities in a neighbourhood of M, give strict convexity of Ψ near logit M: on an affine piece of Ψ every row would have at most two levels in a fixed interval, which contradicts the gap bound (A). On a tilt interval around logit M inside the certified window of §2 these are the hypotheses of the second sufficient condition of §3. So strict log-concavity of the rows, (QA) and (A) near M together imply lim B*(A)/A = max M. Each of the three is an inequality between entries of the table V with explicit constants and no free parameter. None is proved.
+5. (QA) does not by itself give uniqueness of the minimiser: the binomial coefficients, for which g = H, satisfy it (PROVED).
+6. A one-step induction fails (PROVED by exact arithmetic, two AI runs). Replace V(3,2) = 5/2 by 7/2 and compute the later rows from the recursion. Rows 0, …, 5 are log-concave, consecutive rows interlace and (QA) holds for every split among them; row 6 is 1, 6, 12, 38/3, 19/2, 9/2, 1 and violates (QA) at the split 3 + 3. This family violates 10.1 already at row 3, where P(3,2) = 7/6 > 1. With 10.1 added no counterexample was found in small searches: in the family V(3,2) = v all hypotheses hold only for v between about 2.5 and 3.0, and there (QA) holds up to n = 40; among random perturbations of the top three rows, 57, 2 and 0 families passed all hypotheses at row sizes 10, 16 and 24, and at size 10 the smallest margin fell to 0.009 in units of a gap, against 0.14 on the true rows (NUMERICAL).
+7. Phases (HEURISTIC, NUMERICAL). With the Beatty form of 9.3 one has N_k = ⌊kψ + φ₀⌋ with φ₀ = Ψ' − 1/2 + Ψ''/Ψ'. Then (QA) is 0 ≤ φ₀ ≤ 1 and convexity of g − H is φ₀ ≥ 1/2. Over pairs (a,d) the difference in (QA) equals −1 with frequency φ₀²/2 and +1 with frequency (1−φ₀)²/2. At six generic tilts the two frequencies reproduce φ₀ to within 0.004 (they are 0.27 and 0.035 at the critical tilt, where φ₀ ≈ 0.735). The deviation is 0.005 near the density 19/22 and 0.02 at 6/11, the one rational density tested.
+
+### 10.7 State
+
+The obstruction of §9.6 is unchanged. (I), (A), (B) and (QA) are clean conjectures with margins of order one in most of the row, but their proofs by induction meet the same need: control of the split posteriors at relative order 1/n. Further closed routes: a one-step induction for (I) on the class 𝒞, for (A) on any class containing C°, or for (QA) on the class cut out by log-concavity, interlacing and (QA) itself; exact balance of the counting functions k ↦ N_k(x) (pair sums take three values at about half of the levels tested); a bounded "lever defect" (n+1)·rise/gap − (b+1) (it reaches ±80 near densities 1/2 and 2/3 at n ≈ 2000); the bound of 10.3 item 3.
 
 ## References
 
