@@ -2,7 +2,7 @@
 
 Halil İbrahim Ekici · draft research note, 28 November 2026. Every claim carries a status label.
 
-Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026.
+Based on revision 47 of the working document, with a link to the Lean repository added in §8. Section 9 and Problems 6–8 were added on 5 December 2026; Section 10 and Problems 9–10 on 8 December 2026.
 
 ## Abstract
 
@@ -14,9 +14,9 @@ What we can prove:
 - The pressure has a Riccati formulation with computable truncations. For two truncations we certify strict convexity on the relevant interval.
 - An exact boundary identity holds with no extra hypotheses.
 
-We also record countermodels that rule out several natural proof strategies, and precise open problems. Section 9 describes the fine structure of the rows (Beatty form, rational resonances and their saturation), mostly numerically; it does not settle the question.
+We also record countermodels that rule out several natural proof strategies, and precise open problems. Section 9 describes the fine structure of the rows (Beatty form, rational resonances and their saturation), mostly numerically; it does not settle the question. Section 10 compares consecutive rows: a proved monotonicity of P, a conjectured interlacing of the rows and two conjectured inequalities for an entropy normalisation of V, one of which would make g − H convex.
 
-Status labels. PROVED means a complete proof exists in the project archive. CONDITIONAL means proved under stated hypotheses. CERTIFICATE means a finite computation with outward-rounded or exact arithmetic. NUMERICAL means floating-point evidence only. HEURISTIC, used in §9 only, marks a non-rigorous argument.
+Status labels. PROVED means a complete proof exists in the project archive. CONDITIONAL means proved under stated hypotheses. CERTIFICATE means a finite computation with outward-rounded or exact arithmetic. NUMERICAL means floating-point evidence only. HEURISTIC, used in §9 and §10 only, marks a non-rigorous argument.
 
 ## 1. The game and the exact recursion
 
@@ -156,7 +156,7 @@ The countermodels below show that the listed inequalities and averages alone do 
 
 ## 7. Open problems
 
-The main question is whether B*(A)/A converges; Problem 1 would settle it. Problem 2 would settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need.
+The main question is whether B*(A)/A converges; Problem 1 would settle it. Problem 2 would settle it. Problem 3 would exclude an interval of minimizers. Problem 4, with the other hypotheses of §3, would give convergence to max M. Problem 5 is a stronger conjecture. Problems 6–8 concern the fine structure of §9; §9.6 lists what else a proof along these lines would need. Problems 9–10 are the conjectures of §10.
 
 1. Uniqueness. Is M = argmin(g − H) a single point? A sufficient condition: is R(u) = exp Ψ(log u) strictly convex on I_0 = [2.23465, 2.24663]?
 2. Curvature. Prove R R'' = 2R'𝓑 − λ rigorously on I_0, with λ the mean normalized loss, together with 2R'𝓑 > λ. Alternatively, prove inf_I R_N'' ≥ η > 0 for all large N.
@@ -168,6 +168,8 @@ The main question is whether B*(A)/A converges; Problem 1 would settle it. Probl
 6. Beatty form of the tilted modes. Prove that β_n(h) − (n + 1)Ψ'(h) is bounded for h near logit M, and that its Cesàro mean is Ψ''(h)/Ψ'(h) − 1 (numerically: β_n + 1 − (n + 1)Ψ' lies in an interval of length 1 with mean Ψ''/Ψ' ≈ 0.545).
 7. Sign rule and saturation. Prove that the resonance at p/q has the sign of B₂({qθ(p/q)}), and that the one-sided limits of n·gap at p/q are finite, with a bound uniform in q (§9.5).
 8. Scaling limit. Prove that k(ℓ^k_b − x₀), as a function of the residue (k+1)p mod q and the count offset, converges along ln k to a solution of the map of §9.5 item 7, and that the map has a unique attracting stationary state within each basin (several stationary branches exist).
+9. Interlacing. Prove (I) of §10.2: α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b) for all n and b. This would give log-concavity of every row.
+10. Entropy normalisation. Prove (A) of §10.3 for all large n, at least for densities near M: V(n,b)/C°(n,b) is log-convex in b. This would make g − H convex there and reduce uniqueness to Problem 3.
 
 ## 8. Numerical data and verification
 
@@ -188,7 +190,7 @@ The certificate for M relies on certified binary80 tables for n ≤ 12000, with 
 
 A Lean 4 formalization of the problem statement, the finite checks and the reduction to uniqueness is at https://github.com/Halil-Ekici/placeit-lean (commit 3941fb2).
 
-AI assistance. The proofs, certificates and code in the project archive were produced in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini), which the author set up and coordinated. Cross-checks were also run by AI models. Section 9 was produced on 4–5 December 2026 with Claude models (Claude Fable 5.2 coordinating Claude Opus agents) and checked only by further AI referee passes with independent code. Not covered by any referee pass: §9.4, parts of §9.5 items 2, 4 and 6, and the long runs behind §9.5 item 4. The data of §9 are floating-point rows for n ≤ 40000 and multiscale runs beyond. No claim has yet been checked by a human expert.
+AI assistance. The proofs, certificates and code in the project archive were produced in research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5 and Gemini), which the author set up and coordinated. Cross-checks were also run by AI models. Section 9 was produced on 4–5 December 2026 with Claude models (Claude Fable 5.2 coordinating Claude Opus agents) and checked only by further AI referee passes with independent code. Not covered by any referee pass: §9.4, parts of §9.5 items 2, 4 and 6, and the long runs behind §9.5 item 4. The data of §9 are floating-point rows for n ≤ 40000 and multiscale runs beyond. Section 10 was produced on 5–8 December 2026 in the same way; the parts not covered by a referee pass are marked there. No claim has yet been checked by a human expert.
 
 ## 9. Fine structure of the rows
 
@@ -278,6 +280,74 @@ Without saturation g'' would have a bad-sign logarithmic singularity on a dense 
 Further closed routes, in addition to §6 (with proofs or countermodels in the project files): worst-case inductions at a fixed tilt; convergence of B*(n)/n from the soft inequalities alone; a self-improving scheme through the curvature identity; a perturbative bootstrap around the Beatty form (small children are never perturbative); the hypothesis that a row's deviation is uncorrelated with its own Beatty phase (false numerically, 9.3); comparison with phase-free relaxations (continuous budgets, ℓ^p interpolation between the sum and the maximum), which converge to g uniformly but do not control its curvature.
 
 Equivalent form of the target. With θ = 1/2 − ψ'/ψ, the inequality ψ' > ψ(1 − ψ) reads θ < ψ − 1/2; near density 0.6914 this is −0.044 against 0.191.
+
+## 10. Consecutive rows and an entropy normalisation
+
+Added on 8 December 2026 (work of 5–8 December). The caveats of §9 apply: the material was checked only by AI referee passes, and nothing here settles the main question. Rounds 1–8 of the project worked at a fixed tilt and ended at the rational resonances of §9.5; this section compares row n with row n+1 instead.
+
+Notation. α_n(b) are the levels of §9. ℓ(x) = x log x and κ(m) = ℓ(m+1) − 2ℓ(m) + ℓ(m−1) for m ≥ 1, so κ(1) = 2 log 2 and κ(m) ≈ 1/m. C°(n,b) = nⁿ/(b^b (n−b)^{n−b}) = exp(n·H(b/n)) and E(n,b) = V(n,b)/C°(n,b) = max_p V(n,b) p^b (1−p)^{n−b}.
+
+### 10.1 Probability monotonicity (PROVED)
+
+For all n and b: P(n+1, b) ≤ P(n, b) and P(n+1, b+1) ≤ P(n, b).
+
+Proof (coupling). For the first, the (n,b)-player draws u uniformly from {1, …, n+1}, relabels each arrival x as x + [x ≥ u] and copies an optimal strategy for (n+1, b). The relabelled sequence is a uniform ordered b-tuple from {1, …, n+1} and the map preserves order. For the second, the player feeds u as a first arrival to an optimal strategy for (n+1, b+1), then proceeds as before and deletes the box that received u. The first inequality is attained: P(2r+1, 2) = P(2r+2, 2).
+
+### 10.2 Interlacing of consecutive rows
+
+Conjecture (I). α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b) for 0 ≤ b ≤ n−1. Equivalently, V(n,b)V(n+1,b+1) ≥ V(n,b+1)V(n+1,b) and V(n,b+1)V(n+1,b+1) ≥ V(n,b)V(n+1,b+2); the tilted modes of consecutive rows differ by 0 or 1.
+
+1. Evidence. No violation in exact integer arithmetic for n ≤ 370 (CERTIFICATE, one run by an AI referee; an independent exact run covers n ≤ 120), in floating point for all n ≤ 2001 and all b, and in windows around densities 0.6915 and 2/3 for n ≤ 40000 (NUMERICAL).
+2. (I) implies that every row is log-concave (PROVED: α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b)).
+3. Corners (PROVED for all n). The left inequality at b = n−1, through the exact recursion f(n+1) = f(n) + (f(n) − f(⌊n/2⌋))/n for f(n) = V(n, n−1); the right inequality at b ≤ 1 and the left one at b = 0, from closed forms of V(n,1) and V(n,2).
+4. (I) is an exact invariant of the clean model of §9.2 item 7 (PROVED): the uniform law on the splits of n is a mixture of the two one-step extensions of the splits of n−1, and counting functions add. For the true recursion the split weights are posteriors and this step is missing.
+5. A one-step induction fails (PROVED by exact arithmetic). Let 𝒞 be the class of families with V(k,0) = 1, V(k,1) = k, V(k,k) = 1, log-concave rows and consecutive rows interlacing. Take V(3,·) = 1, 3, 3, 1; V(4,·) = 1, 4, 4, 33/10, 1; V(5,·) = 1, 5, 11/2, 47/10, 33/10, 1. The recursion gives V(6,·) = 1, 6, 12, 31/3, 147/20, 96/25, 1 and V(7,·) = 1, 7, 33/2, 20, 85/6, 463/50, 199/50, 1. Rows 5 and 6 interlace, rows 6 and 7 do not: V(7,4)V(6,3) − V(7,3)V(6,4) = −11/18. This family violates 10.1. With 10.1 added to the hypotheses the step holds for row sizes up to 6 (exact branch and bound, one AI run) and no violation was found up to 16, but the margins found by directed search come close to zero (0.003 in units of a gap, against at least 0.8 on the true rows) (NUMERICAL).
+6. The right inequality follows from a stochastic interlacing of the posterior laws of the split point of rows n and n+1 (PROVED). That property holds on the true rows for n ≤ 400 but is not preserved by the recursion under perturbations (NUMERICAL).
+
+(I) is the condition called ratio-dominance in the literature on log-concave sequences (Gross, Mansour, Tucker and Wang, arXiv:1407.6325, as reported by an AI literature search; the author has not checked the reference). We know no version for max-convolutions.
+
+### 10.3 Entropy normalisation (NUMERICAL, with a PROVED implication)
+
+Two inequalities hold on every row tested:
+
+    (A)  α_n(b−1) − α_n(b) ≤ κ(b) + κ(n−b)            (1 ≤ b ≤ n−1),
+    (B)  0 ≤ α_n(b) − α_{n+1}(b+1) ≤ κ(b+1)            (0 ≤ b ≤ n−1).
+
+(A) says that E(n,·) is log-convex on 0, …, n. The left half of (B) is part of (I); the right half says that b ↦ [P(n+1,b+1)/P(n,b)]·(1+1/b)^b is non-decreasing.
+
+1. Evidence. Exact integer arithmetic for n ≤ 370 (CERTIFICATE, one AI run; an independent rational run covers n ≤ 110). Floating point for all n ≤ 2001 and all b: the largest ratio of the two sides is 0.99718 for (A), at (n,b) = (2000, 12), and 0.99717 for (B). Window rows for n ≤ 20000 at densities 0.6915 and 2/3, central 40% of each window: largest ratio 0.86 for (A) and 0.889 for (B). (Entries near the lower edge of a truncated window are unreliable and were excluded; this part was not covered by a referee pass.)
+2. The same statements with the binomial coefficient C(n,b) in place of C°(n,b), that is log-convexity of P(n,·), fail in a boundary layer b ≲ 1.1·√n (see also §6). With C° the layer disappears.
+3. The companion bound α_{n+1}(b) − α_n(b) ≤ κ(n−b) is false (about 710 violations for n ≤ 2000, ratio up to 1.017).
+4. Profile. At n = 2000 the ratio of the two sides of (A) is 0.71, 0.98, 0.997, 0.98, 0.88, 0.71, 0.567, 0.327 at b = 1, 3, 10, 100, 600, 1000, 1383, 1700. The maximum over a row tends to 1: its margin decays like 0.43·n^{−2/3}, at b ≈ 0.95·n^{1/3}.
+5. Implication (PROVED). If (A) holds for all large n and all b in a density window, then F = g − H is convex on that window. Then M is an interval, and uniqueness reduces to excluding a flat piece of F (Problem 3). The proof uses only the existence of g and 10.1.
+6. Tight corner. For fixed b and n → ∞, E(n,b) → v_b·b^b e^{−b}/b!, where v_b is the value of the continuous game with b boxes. So (A) and (B) contain the statement that this sequence is log-convex; by quadrature it is for b ≤ 599, with a margin of about 0.084/b² (NUMERICAL).
+7. (A) is not preserved by one step of the recursion (NUMERICAL counterexample). If every child row is replaced by C°(k,·), which satisfies (A) with equality, about half of the gaps of the parent exceed the bound (by up to 12% in the bulk and 44% at b = 3), and the parent is not log-concave at the edge. The true rows satisfy (A) because they have a margin where the aligned phases of §9.5 inflate the gaps: the worst-case inflation of one step is 2 log 2 ≈ 1.39 (uniform weights), against a margin of 1/0.567 ≈ 1.76 at density 0.6914.
+
+### 10.4 Remarks on §5 and §9.4
+
+1. Prefactor of the minimum. By 9.4 item 1, M_n(u) ≈ R'(u)·R(u)ⁿ. At the contact tilt R = e^m(1+u) and R' = e^m, which gives
+
+       min_B P(n,B) ≈ √(2πc(1−c)n) · e^{m(n+1)},   e^m ≈ 0.78361.
+
+   The ratio of the two sides is 1.0082, 1.0040, 1.0007, 1.0001 at n = 50, 100, 500, 2000 (NUMERICAL).
+2. The boundary term comes from the smallest rows. With ε_n = M_n/(R'Rⁿ) − 1 one has 𝓑 = R'·Σ_n ε_n. At u = 2.24 the sum is 0.4227; its first terms are 0.2762 (n = 0) and 0.1260 (n = 1), the later ones are at most 0.036 in size, and the partial sums are within 10⁻³ of the limit from n = 20 (NUMERICAL).
+3. Criterion. Combining the curvature identity of §5 with the loss law of 9.4 item 2, strict convexity of F at a tilt with τ = Ψ' < 5/6 reads Σ_n ε_n > [1/24 + (1−τ)²/2]/(2τ(1−τ)). At u = 2.24 this is 0.2093 against the measured 0.4227 (HEURISTIC + NUMERICAL; both ingredients are unproved, and near rational densities the tail of the sum converges non-uniformly).
+4. The loss law of 9.4 item 2 has a derivation in the ideal Beatty model (PROVED inside the model, not covered by a referee pass). For one split, the cost of forcing the merged count to equal c is the area between the merged counting function and the level c. With the phase of one child uniform, the merged count is a randomised rounding of the continuous count minus one, so the mean cost of a split is (c − Y + 1)²/(2(n+1)Ψ''), where Y is the continuous count at the tilt, whatever the size ratio of the split. Averaging over the rounding error of the parent's mode gives the law.
+5. Ψ' reaches 1 at the finite tilt u_c = lim V(n, n−1) ≈ 5.1463 (NUMERICAL, from the recursion of 10.2 item 3 up to n = 2·10⁶). Above it the tilted maximum sits at b = n, so g has the finite slope −log u_c at t = 1.
+
+### 10.5 Temperature interpolation
+
+For θ in (0, 1] define V_θ by the recursion of §1 with (Σ_j (V_θ(a,j)·V_θ(d,b−1−j))^{1/θ})^θ in place of the maximum. θ = 1 gives the binomial coefficients and θ → 0 gives V. This is the ℓ^p interpolation listed among the closed routes of §9.6.
+
+1. log V_θ(n,b) is convex in θ; log Σ_b V_θ(n,b)e^{hb} is jointly convex in (θ, h); ∂_θ log V_θ is the expected total Shannon entropy of the allocation choices j (PROVED).
+2. Hence 0 ≤ Ψ_θ − Ψ ≤ 0.25·θ, and M is a single point if J_θ'' ≥ c₀ > 0 on a fixed window for a sequence θ_k → 0 (PROVED implication; the hypothesis is open).
+3. At N = 160 the hardest density moves monotonically from 0.656 at θ = 0.98 to 0.694 at θ = 0, and the ratio of the gap to the binomial gap at the hardest b falls from 0.981 to 0.563. To first order in 1 − θ the hardest density is the maximiser of the split entropy of the binomial model, b/n ≈ 0.6565 at n = 500 (NUMERICAL, not covered by a referee pass).
+
+As noted in §9.6, convergence of Ψ_θ does not control curvature: heuristically a positive θ smooths Ψ at a tilt scale proportional to θ, so the trend of item 3 is not a pointwise law near rational densities.
+
+### 10.6 State
+
+The obstruction of §9.6 is unchanged. (I), (A) and (B) are clean one-sided conjectures with margins of order one in most of the row, but their proofs by induction meet the same need: control of the split posteriors at relative order 1/n. Further closed routes: a one-step induction for (I) on the class 𝒞, or for (A) on any class containing C°; exact balance of the counting functions k ↦ N_k(x) (pair sums take three values at about half of the levels tested); a bounded "lever defect" (n+1)·rise/gap − (b+1) (it reaches ±80 near densities 1/2 and 2/3 at n ≈ 2000); the bound of 10.3 item 3.
 
 ## References
 

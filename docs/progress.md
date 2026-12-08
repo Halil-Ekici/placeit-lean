@@ -1,6 +1,6 @@
-# Progress so far (as of 28 November 2026)
+# Progress so far (as of 8 December 2026)
 
-**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive and have been checked by AI models only.
+**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive and have been checked by AI models only. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then.
 
 Status labels follow the research note:
 
@@ -8,6 +8,7 @@ Status labels follow the research note:
 - **CERTIFICATE**: a finite computation with exact or outward-rounded arithmetic.
 - **CONDITIONAL**: proved under stated hypotheses.
 - **NUMERICAL**: floating-point evidence only.
+- **HEURISTIC**: a non-rigorous argument (Section 9 only).
 - **LEAN**: checked by the Lean kernel in this repository (finite computations marked `native_decide` also trust the compiled code).
 
 The PROVED and CERTIFICATE results come from research sessions with AI models (GPT-6.2 Astra, Claude Opus 5.5, Gemini). They were cross-checked by AI models, not yet by a human expert.
@@ -108,3 +109,23 @@ Not proved in Lean: that the recursion matches the game for all `A` (stated as `
 1. Get the research note read by a human expert.
 2. In Lean: prove `RecursionMatchesGame` (the recursion is correct for the game) and the cut inequalities.
 3. In the research: a genuinely new idea for uniqueness, for example showing directly that the true split structure rules out an affine branch of `R` (Open Problem 3 of the note). That alone would exclude an interval of minimizers, not several isolated ones.
+
+## 9. Work since 28 November (as of 8 December 2026)
+
+Five more research rounds (4–8 December, Claude models, checked only by AI referee passes with independent code) studied the rows at the scale of single entries. **None of them proves uniqueness.** Details and status labels are in Sections 9 and 10 of the [research note](research-note.md). Nothing in this section is formalized in Lean.
+
+Fine structure of the rows (note §9):
+
+- **Almost-everywhere criterion (PROVED).** Uniqueness follows if `liminf Var_n(h)/n > σ(h)(1 − σ(h))` for almost every tilt `h` near `logit M`, where `Var_n` is the variance of the tilted row. Single resonant tilts play no role.
+- **Exact one-step structure (PROVED).** Max-convolution merges the sorted level lists of the two child rows; each level of the parent is a weighted average of one selected child level per split. At a fixed tilt the step is a contraction with constant exactly 1, so no induction over `n` at a fixed tilt gains anything by itself.
+- **Beatty form (NUMERICAL, `n ≤ 40000`).** Away from resonances the tilted mode is `⌊(n+1)Ψ'(h) − θ(h)⌋` with `θ = 1/2 − Ψ''/Ψ'`. Two consequences fit the data to `10⁻³` or better: an amplitude law `M_n ≈ R'·Rⁿ` and a formula for the mean Bellman loss.
+- **Rational resonances (NUMERICAL, with a PROVED one-step source).** At densities `p/q` the second derivative of `g` appears to have a jump or cusp of size about `1/q²`. In long multiscale runs (`n` up to `10¹⁸`) the drift stops at every rational examined.
+
+Consecutive rows (note §10):
+
+- **Probability monotonicity (PROVED, coupling).** `P(n+1,b) ≤ P(n,b)` and `P(n+1,b+1) ≤ P(n,b)`.
+- **Interlacing (conjecture).** `α_{n+1}(b+1) ≤ α_n(b) ≤ α_{n+1}(b)` for the levels `α_n(b) = log V(n,b+1) − log V(n,b)`. No violation in exact arithmetic for `n ≤ 370` or in floating point for `n ≤ 2001`. It would give log-concavity of every row. A one-step induction on the natural class of families is false (exact counterexample).
+- **Entropy normalisation (conjecture).** With `C°(n,b) = nⁿ/(b^b (n−b)^{n−b})`, the ratio `V(n,b)/C°(n,b)` is log-convex in `b` on every row tested (exact for `n ≤ 370`). If this holds for all large `n`, then `g − H` is convex (PROVED implication) and uniqueness reduces to excluding a flat piece (Open Problem 3 of the note). It is not preserved by one step of the recursion.
+- **Minimum of a row (NUMERICAL).** `min_B P(n,B) ≈ √(2πc(1−c)n)·e^{m(n+1)}` with `e^m ≈ 0.78361`; the ratio is `1.0001` at `n = 2000`.
+
+Where this leaves the question: every route still needs control of the rows at relative order `1/n` at all scales (the phase structure near rational densities). The note lists the missing statements (§9.6, §10.6) and Open Problems 6–10.
