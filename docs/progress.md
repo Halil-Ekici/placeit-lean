@@ -1,4 +1,4 @@
-# Progress so far (as of 8 December 2026)
+# Progress so far (as of 10 December 2026)
 
 **The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive; they were developed through close human–AI collaboration and have not yet been vetted by an independent domain expert. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then.
 
@@ -110,9 +110,9 @@ Not proved in Lean: that the recursion matches the game for all `A` (stated as `
 2. In Lean: prove `RecursionMatchesGame` (the recursion is correct for the game) and the cut inequalities.
 3. In the research: a genuinely new idea for uniqueness, for example showing directly that the true split structure rules out an affine branch of `R` (Open Problem 3 of the note). That alone would exclude an interval of minimizers, not several isolated ones.
 
-## 9. Work since 28 November (as of 8 December 2026)
+## 9. Work since 28 November (as of 10 December 2026)
 
-Five more research rounds (4–8 December, with Claude models; cross-checked by AI referee passes with independent code, not yet vetted by an independent domain expert) studied the rows at the scale of single entries. **None of them proves uniqueness.** Details and status labels are in Sections 9 and 10 of the [research note](research-note.md). Nothing in this section is formalized in Lean.
+Six more research rounds (4–10 December, with Claude models; cross-checked by AI referee passes with independent code, not yet vetted by an independent domain expert) studied the rows at the scale of single entries and, in the last round, inequalities between games of different sizes. **None of them proves uniqueness.** Details and status labels are in Sections 9 and 10 of the [research note](research-note.md). Nothing in this section is formalized in Lean.
 
 Fine structure of the rows (note §9):
 
@@ -128,5 +128,6 @@ Consecutive rows (note §10):
 - **Entropy normalisation (conjecture).** With `C°(n,b) = nⁿ/(b^b (n−b)^{n−b})`, the ratio `V(n,b)/C°(n,b)` is log-convex in `b` on every row tested (exact for `n ≤ 370`). If this holds for all large `n`, then `g − H` is convex (PROVED implication) and uniqueness reduces to excluding a flat piece (Open Problem 3 of the note). It is not preserved by one step of the recursion.
 - **Additivity of the tilted modes across a cut (conjecture).** Let `N_n(x)` be the number of levels of row `n` that are at least `x` (the tilted mode). Then `|N_{a+d}(x) − N_a(x) − N_d(x)| ≤ 1` for all `a`, `d` and `x`. No violation in exact arithmetic for `a + d ≤ 400` or in floating point for `a + d ≤ 2001`. It implies bounded mode deviation with constant 1 and that `Ψ` is `C¹` (PROVED implications). Together with strict log-concavity of the rows and the entropy inequality near the critical density, it would give `lim B*(A)/A = max M` through the conditional result on mode quasi-additivity (note §3 and §10.6). It is not preserved by one step of the recursion (exact counterexample).
 - **Minimum of a row (NUMERICAL).** `min_B P(n,B) ≈ √(2πc(1−c)n)·e^{m(n+1)}` with `e^m ≈ 0.78361`; the ratio is `1.0001` at `n = 2000`.
+- **Submultiplicativity of the winning probability (conjecture, added 10 December).** `P(a+d, i+j) ≤ P(a,i)·P(d,j)`: one game is at least as hard as two independent games played side by side. No violation in exact arithmetic for `a + d ≤ 400` or in floating point on samples up to `a + d = 2001`; the case `d = 1` is the probability monotonicity above. If it holds, even up to a factor `e^{o(a+d)}`, then `g − H` is convex (PROVED implication) and uniqueness reduces to excluding a flat piece (Open Problem 3 of the note). Unlike the three conjectures above it compares games of different sizes directly, and its margin grows with the size. A one-step form, an inequality for the first arrival, implies it (PROVED implication) and holds in exact arithmetic for `a + d ≤ 22`. A stronger form in which the player sees which numbers belong to which game holds for `a + d ≤ 8` but is expected to fail for large sizes, so a proof has to use that the player does not see this (note §10.7).
 
-Where this leaves the question: every route still needs control of the rows at relative order `1/n` at all scales (the phase structure near rational densities). The note lists the missing statements (§9.6, §10.7) and Open Problems 6–11.
+Where this leaves the question: every route to uniqueness still needs control of the rows at relative order `1/n` at all scales (the phase structure near rational densities). The submultiplicativity conjecture would give convexity of `g − H` without it, but not strict convexity. The note lists the missing statements (§9.6, §10.8) and Open Problems 6–12.
