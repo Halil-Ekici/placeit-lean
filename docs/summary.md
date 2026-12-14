@@ -10,7 +10,9 @@ Halil İbrahim Ekici, 14 December 2026
 
 ## The question
 
-One box always wins, and so do `A` boxes (number `k` goes into box `k`). In between the game is harder. Let `B*(A)` be a box count that minimises `P(A, B)` for the given `A`.
+Take 100 numbers. With 100 boxes the game is trivial: every number from 1 to 100 arrives, and number `k` goes into box `k`. With one box it is trivial too: whatever arrives fits. In between you can lose, so some number of boxes must be the hardest. For 100 numbers it is 69 boxes, where even the best play wins only about twice in ten billion games.
+
+In general, let `B*(A)` be a box count that minimises `P(A, B)` for the given `A`.
 
 > **Question.** Does `B*(A)/A` converge as `A → ∞`?
 
