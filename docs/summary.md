@@ -36,7 +36,7 @@ In words: the game is hardest when there are about 69 % as many boxes as numbers
 | 9500 | 6569 | 0.69147 | | outward-rounded tables in the research archive |
 
 - For every `3 ≤ A ≤ 100` the hardest box count is unique (exact arithmetic, same script).
-- For every `10 ≤ A ≤ 6000`, `B*(A) = ⌊0.69141956·A + 0.6331⌋` (NUMERICAL). This floor pattern is an observation on a finite range. It is not part of the conjecture.
+- For every `10 ≤ A ≤ 6000`, `B*(A) = ⌊0.6914194·A + 0.6331⌋` (NUMERICAL). This floor pattern is an observation on a finite range. It is not part of the conjecture.
 - The smallest winning probability decays exponentially: `min_B P(A, B) ≈ √(2πc(1−c)A) · e^{m(A+1)}` with `m ≈ −0.24384` (NUMERICAL; the ratio of the two sides is 1.0001 at `A = 2000`).
 
 ## What is established

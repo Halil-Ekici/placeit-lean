@@ -80,7 +80,7 @@ The recent sessions produced reformulations of this step, not new leverage on it
 | Quantity | Value | Data |
 |---|---|---|
 | conjectured limit `c` | 0.69141956 | `n ≤ 9500` |
-| Beatty form `B*(n) = ⌊cn + d⌋`, `d ≈ 0.6331` | holds | `10 ≤ n ≤ 6000` (checked in Lean for `10 ≤ n ≤ 48`) |
+| Beatty form `B*(n) = ⌊cn + d⌋` with `c ∈ [0.69141915, 0.69141965]`, `d ≈ 0.6331` (for example `c = 0.6914194`) | holds | `10 ≤ n ≤ 6000` (checked in Lean for `10 ≤ n ≤ 48`) |
 | curvature at the minimizer | `F'' ≈ 2.03 > 0` | `n ≤ 6000` |
 
 ## 7. What is checked in Lean

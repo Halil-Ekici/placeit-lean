@@ -8,7 +8,7 @@
   ],
   "description": "<p>In the game PlaceIt, <em>B</em> numbers drawn uniformly at random without replacement from 1, …, <em>A</em> arrive one at a time, and each must be placed at once into one of <em>B</em> boxes in a row. The player wins if the boxes end up in increasing order. For each <em>A</em> some box count <em>B*(A)</em> makes the game hardest.</p><p><strong>Question.</strong> Does <em>B*(A)/A</em> converge as <em>A</em> → ∞?</p><p><strong>Conjecture.</strong> It converges, and the limit is <em>c</em> ≈ 0.69142.</p><p>This record contains the statement of the question, the numerical evidence, the partial results (every limit point lies in the certified interval (0.690848, 0.691988); the limit exists if a certain minimizer is unique) and a Lean 4 formalization of the problem and of the finite checks. <strong>The main question is open.</strong> Start with <code>docs/summary.md</code>.</p><p>The mathematics was developed through close human–AI collaboration, combining the author's direction, framing and iterative review with AI-assisted derivations, and has not yet been vetted by an independent domain expert. Every claim carries a status label.</p>",
   "access_right": "open",
-  "license": "Apache-2.0",
+  "license": "apache-2.0",
   "language": "eng",
   "keywords": [
     "online sorting",
