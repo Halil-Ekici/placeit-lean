@@ -5,6 +5,7 @@ title: "The hardest number of boxes in the online sorting game PlaceIt: question
 authors:
   - family-names: Ekici
     given-names: Halil İbrahim
+doi: 10.5281/zenodo.25206796
 repository-code: "https://github.com/Halil-Ekici/placeit-lean"
 license: Apache-2.0
 abstract: >-

@@ -56,7 +56,7 @@ Research question, direction and review: Halil İbrahim Ekici. The mathematics w
 
 ## Record
 
-This repository has been public since 28 November 2026 (see its git history). An archived release with a DOI is planned; the DOI will be added here.
+This repository has been public since 28 November 2026 (see its git history). Release v1.0 was archived at Zenodo on 14 December 2026: [doi:10.5281/zenodo.25206797](https://doi.org/10.5281/zenodo.25206797). The DOI for all versions is [10.5281/zenodo.25206796](https://doi.org/10.5281/zenodo.25206796).
 
 ## Read more
 

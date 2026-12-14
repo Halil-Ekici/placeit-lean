@@ -46,6 +46,10 @@ Research question, direction and review: Halil İbrahim Ekici. The mathematics w
 
 Game reference: P. Ruiz Cuevas, C. Chock, B. Subercaseaux, *A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting*, Computers and Games 2024, Springer 2025, [doi:10.1007/978-3-031-86585-5_15](https://doi.org/10.1007/978-3-031-86585-5_15).
 
+## Cite
+
+Halil İbrahim Ekici, *The hardest number of boxes in the online sorting game PlaceIt: question, conjecture, certified bounds and a Lean 4 formalization*, Zenodo, 2026, [doi:10.5281/zenodo.25206796](https://doi.org/10.5281/zenodo.25206796) (all versions; v1.0 is [10.5281/zenodo.25206797](https://doi.org/10.5281/zenodo.25206797)).
+
 ## License
 
 Copyright 2026 Halil İbrahim Ekici. Licensed under the [Apache License 2.0](LICENSE).
