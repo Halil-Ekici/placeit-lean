@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+type: software
+title: "The hardest number of boxes in the online sorting game PlaceIt: question, conjecture, certified bounds and a Lean 4 formalization"
+authors:
+  - family-names: Ekici
+    given-names: Halil İbrahim
+repository-code: "https://github.com/Halil-Ekici/placeit-lean"
+license: Apache-2.0
+abstract: >-
+  In the game PlaceIt, B numbers drawn at random without replacement from
+  1, ..., A arrive one at a time and each must be placed at once into one of
+  B boxes in a row; the player wins if the boxes end up increasing. For each
+  A some box count B*(A) makes the game hardest. This repository states the
+  question whether B*(A)/A converges, the conjecture that it converges to
+  c = 0.69142 (approximately), the numerical evidence, the partial results
+  (a certified interval for all limit points and a reduction to the
+  uniqueness of a minimizer) and a Lean 4 formalization of the problem and
+  of the finite checks. The main question is open. The mathematics was
+  developed through close human-AI collaboration and has not yet been vetted
+  by an independent domain expert.
+keywords:
+  - online sorting
+  - PlaceIt
+  - optimal stopping and selection
+  - max-plus convolution
+  - open problem
+  - conjecture
+  - Lean 4
+references:
+  - type: conference-paper
+    title: "A Mathematical Analysis of PlaceIt: A Game of Perfect Online Sorting"
+    authors:
+      - family-names: Ruiz Cuevas
+        given-names: Pablo
+      - family-names: Chock
+        given-names: C.
+      - family-names: Subercaseaux
+        given-names: Bernardo
+    collection-title: "Computers and Games 2024"
+    publisher:
+      name: Springer
+    year: 2025
+    doi: 10.1007/978-3-031-86585-5_15
