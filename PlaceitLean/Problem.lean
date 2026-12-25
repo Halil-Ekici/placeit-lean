@@ -50,8 +50,8 @@ def MainQuestionGame : Prop :=
   ∃ c : ℝ, ∀ Bs : ℕ → ℕ, (∀ A, 1 ≤ A → Bs A ∈ hardestGame A) →
     Tendsto (fun A => (Bs A : ℝ) / A) atTop (𝓝 c)
 
-/-- The recursion gives the game value. Proved on paper (the first number splits the game into
-two smaller copies of the game); in Lean it is checked only for `1 ≤ B ≤ A ≤ 6`. -/
+/-- The recursion gives the game value (the first number splits the game into two smaller
+copies of the game). Proved in Lean: `recursionMatchesGame` in `PlaceitLean.GameRecursion`. -/
 def RecursionMatchesGame : Prop :=
   ∀ A B, 1 ≤ B → B ≤ A → Game.winProb A B = P A B
 

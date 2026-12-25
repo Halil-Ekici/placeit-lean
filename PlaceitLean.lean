@@ -3,3 +3,13 @@ import PlaceitLean.Game
 import PlaceitLean.Problem
 import PlaceitLean.Progress
 import PlaceitLean.Checks
+import PlaceitLean.Basic
+import PlaceitLean.GameRecursion
+import PlaceitLean.Inequalities
+import PlaceitLean.Entropy
+import PlaceitLean.UniformLimit
+import PlaceitLean.ShapeBounds
+import PlaceitLean.ShapeLimit
+import PlaceitLean.Localization
+import PlaceitLean.Concavity
+import PlaceitLean.Results

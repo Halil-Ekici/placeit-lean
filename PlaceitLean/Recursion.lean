@@ -14,8 +14,9 @@ on the two sides are independent and uniform, so each side is a smaller copy of 
 
   `b · V n b = ∑_{x} max_{0 ≤ j ≤ b-1} V x j · V (n-1-x) (b-1-j)`   (`b ≥ 1`).
 
-That this recursion is correct for the game is proved on paper. The game itself is defined
-directly in `PlaceitLean.Game`, where the two definitions are checked to agree for small `A`.
+The game itself is defined directly from its rules in `PlaceitLean.Game`. That this recursion
+gives the game value is proved in Lean for all `A` and `B`: `Game.winProb_eq_P` in
+`PlaceitLean.GameRecursion`.
 -/
 
 namespace PlaceIt

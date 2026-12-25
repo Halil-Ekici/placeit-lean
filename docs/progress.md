@@ -1,6 +1,6 @@
 # Progress so far (as of 10 December 2026)
 
-**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive; they were developed through close human–AI collaboration and have not yet been vetted by an independent domain expert. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then.
+**The main question is open.** What is proved: the question reduces to whether one variational problem has a unique minimizer, and any limit must lie in the certified interval `(0.690848, 0.691988)`. These results are in the research archive; they were developed through close human–AI collaboration and have not yet been vetted by an independent domain expert. Sections 1–8 describe the state on 28 November 2026; Section 9 summarizes the work since then. The Lean entries (the column "In Lean" in Section 1, Section 7, and item 2 of Section 8) were updated on 25 December 2026.
 
 Status labels follow the research note:
 
@@ -19,19 +19,19 @@ Notation: `H(t) = −t log t − (1−t) log(1−t)` is the binary entropy, with
 
 | Result | Statement | Status | In Lean |
 |---|---|---|---|
-| Cut inequalities | `max_j V(a,j)V(d,b−j) ≤ V(a+d,b) ≤ Σ_j V(a,j)V(d,b−j)` | PROVED | not formalized |
-| Shape limit | `g(t) = lim (1/n) log V(n, ⌊nt⌋)` exists uniformly on `[0,1]`, `g` concave, `0 ≤ g ≤ H`, error `O(√(log n / n))` | PROVED | only the uniform limit is stated: `ShapeLimit` |
-| Localization | `dist(B*(n)/n, M) → 0` for every choice, `M = argmin_{[0,1]} (g − H)`; since `M` is nonempty and closed, this means every limit point lies in `M` | PROVED | stated (distance form, with `M` nonempty): `Localization` |
-| Certified interval | `M ⊆ (0.690848, 0.691988)` | CERTIFICATE | stated: `CertifiedInterval` |
-| Reduction | localization + certified interval + uniqueness (`M = {c}`) ⇒ `B*(A)/A → c` for every choice, and `c` is in the interval; the three hypotheses are not proved in Lean | LEAN | proved: `limit_of_uniqueness` |
+| Cut inequalities | `max_j V(a,j)V(d,b−j) ≤ V(a+d,b) ≤ Σ_j V(a,j)V(d,b−j)` | PROVED | proved: `cut_lower`, `cut_upper` (termwise: `V_mul_le`) |
+| Shape limit | `g(t) = lim (1/n) log V(n, ⌊nt⌋)` exists uniformly on `[0,1]`, `g` concave, `0 ≤ g ≤ H`, error `O(√(log n / n))` | PROVED | proved, except the error rate: `shapeLimit_shape` (the uniform limit, statement `ShapeLimit`), `ShapeLimit.concaveOn`, `ShapeLimit.nonneg`, `ShapeLimit.le_binEntropy`. The error rate has no Lean statement |
+| Localization | `dist(B*(n)/n, M) → 0` for every choice, `M = argmin_{[0,1]} (g − H)`; since `M` is nonempty and closed, this means every limit point lies in `M` | PROVED | proved for every shape limit: `localization_of_shapeLimit` (statement `Localization`: distance form, with `M` nonempty) |
+| Certified interval | `M ⊆ (0.690848, 0.691988)` | CERTIFICATE | stated, not proved: `CertifiedInterval` |
+| Reduction | localization + certified interval + uniqueness (`M = {c}`) ⇒ `B*(A)/A → c` for every choice, and `c` is in the interval. Of the three hypotheses, localization is now proved in Lean; the certified interval and uniqueness are not | LEAN | proved: `limit_of_uniqueness`. Without the interval, uniqueness is the only hypothesis left: `mainQuestion_of_uniqueness_shape` |
 
-Note on `Localization`: in Mathlib the distance to the empty set is `0`, so the Lean statement includes `M` nonempty; otherwise it would hold trivially for an empty `M`. For the true shape function `M` is nonempty and closed: by the shape-limit results `g` is concave with `0 ≤ g ≤ H`, hence continuous on `[0,1]` (at the endpoints because `H(0) = H(1) = 0`), so `g − H` attains its minimum on a nonempty closed set. Also `Uniqueness` makes `M` a single point, so the proved reduction is not affected.
+Note on `Localization`: in Mathlib the distance to the empty set is `0`, so the Lean statement includes `M` nonempty; otherwise it would hold trivially for an empty `M`. For the true shape function `M` is nonempty and closed: `g` is continuous on `[0,1]` (Lean: `ShapeLimit.continuousOn`), so `g − H` attains its minimum on a nonempty closed set. Nonemptiness is a Lean theorem (`minimizers_nonempty`); closedness is a paper argument with no Lean statement. Also `Uniqueness` makes `M` a single point, so the proved reduction is not affected.
 
 So the open core is:
 
 > **Uniqueness.** Is `M = argmin (g − H)` a single point? (Lean: `Uniqueness`.)
 
-Given localization, uniqueness is sufficient for the main question. It is not known to be necessary.
+Given localization, uniqueness is sufficient for the main question (Lean: `mainQuestion_of_uniqueness_shape`). It is not known to be necessary.
 
 ## 2. Reformulations of uniqueness
 
@@ -92,6 +92,18 @@ The recent sessions produced reformulations of this step, not new leverage on it
 | `limit_of_uniqueness` | localization + certified interval + uniqueness ⇒ the limit exists and lies in the interval | proof |
 | `mainQuestion_of_uniqueness` | localization + uniqueness ⇒ the main question | proof |
 | `hardest_nonempty` | `S_A` is nonempty for `A ≥ 1`, so the main question is not vacuous | proof |
+| `Game.winProb_eq_P`, `recursionMatchesGame` | the game defined from its rules equals `P` for all `A`, `B` | proof |
+| `mainQuestionGame_iff_mainQuestion`, `hardestGame_eq_hardest` | the two main questions agree, with no hypothesis; the game and the recursion have the same hardest box counts | proof |
+| `V_rec`, `V_self`, `V_one`, `V_pos` | the recursion as one equation for all `n, b`; `V(n,n) = 1`; `V(n,1) = n`; `V(n,b) > 0` for `b ≤ n` | proof |
+| `cut_lower`, `cut_upper`, `V_mul_le` | the two cut inequalities of Section 1; termwise `V(a,i)·V(d,j) ≤ V(a+d,i+j)` | proof |
+| `V_le_choose`, `P_le_one`, `P_pos` | `V(n,b) ≤ C(n,b)`; `P ≤ 1`; `P(n,b) > 0` for `b ≤ n` | proof |
+| `Mrow_mul_le`, `Zrow_le_mul` | for real `u ≥ 0`: `M_a(u)·M_d(u) ≤ M_{a+d}(u)` and `Z_{a+d}(u) ≤ Z_a(u)·Z_d(u)`, where `M_n(u) = max_b V(n,b)u^b` and `Z_n(u) = Σ_b V(n,b)u^b` | proof |
+| `shapeLimit_shape`, `exists_shapeLimit` | `(1/n) log V(n, ⌊nt⌋)` converges uniformly on `[0,1]`; the limit is the function `shape` | proof |
+| `ShapeLimit.continuousOn`, `ShapeLimit.concaveOn`, `ShapeLimit.nonneg`, `ShapeLimit.le_binEntropy`, `ShapeLimit.eqOn_shape` | every shape limit `g` is continuous and concave on `[0,1]`, has `0 ≤ g ≤ H` there, and equals `shape` there | proof |
+| `logP_sub_F_tendsto` | for every shape limit `g`: `(1/n) log P(n,k) − (g − H)(k/n) → 0`, uniformly in `0 ≤ k ≤ n` | proof |
+| `localization_of_shapeLimit`, `localization_shape` | localization for every shape limit, in particular for `shape` | proof |
+| `paperFramework_iff_certifiedInterval` | `PaperFramework` holds exactly if the certified interval holds for `shape` | proof |
+| `mainQuestion_of_uniqueness_shape`, `mainQuestionGame_of_uniqueness_shape` | uniqueness for `shape` ⇒ the main question, for the recursion and for the game | proof |
 | `winProb_eq_P_small` | the game defined from its rules equals `P` for `A ≤ 6` | `native_decide` |
 | `V_two_one`, `V_three_two`, `V_seven_six`, `P_six` | small values from the note | kernel `decide` |
 | `P_six_not_logConvex` | `P(6,1)·P(6,3) < P(6,2)²` | kernel `decide` |
@@ -100,14 +112,14 @@ The recent sessions produced reformulations of this step, not new leverage on it
 | `P_twenty_bounds`, `P_thirty_bounds`, `P_fortyEight_bounds` | rational bounds on `P(20,14)`, `P(30,21)`, `P(48,33)` | `native_decide` |
 | `beatty_small` | `S_n = {⌊cn + d⌋}` for `10 ≤ n ≤ 48`, with the exact rationals `c = 0.69141956`, `d = 0.6331` | `native_decide` |
 
-Each use of `native_decide` adds an axiom that asserts the result of the compiled computation (in this Lean version it is named like `beatty_small_fast._native.native_decide.ax_1_1`). Theorems built from them depend on it too (for example `beatty_small`, `winProb_eq_P_small`). `#print axioms` shows this: the proved theorems such as `limit_of_uniqueness`, `hardest_nonempty` and `hardest_ten` use only `propext`, `Classical.choice` and `Quot.sound`.
+Each use of `native_decide` adds an axiom that asserts the result of the compiled computation (in this Lean version it is named like `beatty_small_fast._native.native_decide.ax_1_1`). Theorems built from them depend on it too (for example `beatty_small`, `winProb_eq_P_small`). `#print axioms` shows this: the proved theorems such as `limit_of_uniqueness`, `hardest_nonempty` and `hardest_ten` use only `propext`, `Classical.choice` and `Quot.sound`. So does every theorem in the ten files added on 25 December 2026.
 
-Not proved in Lean: that the recursion matches the game for all `A` (stated as `RecursionMatchesGame` in `Problem.lean`), the shape limit, localization and the certified interval (stated as `ShapeLimit`, `Localization`, `CertifiedInterval` in `Progress.lean`; `Uniqueness` there is the open problem). The cut inequalities, the error rate and the tools of Section 3 have no Lean statement yet.
+Not proved in Lean: the certified interval (stated as `CertifiedInterval` in `Progress.lean`; a computer certificate outside Lean), uniqueness (`Uniqueness` there; the open problem) and the main question itself (`MainQuestion`, `MainQuestionGame`; open). The error rate of the shape limit, the pressure and amplitude results of the note and the tools of Section 3 have no Lean statement.
 
 ## 8. Next steps
 
 1. Get the research note read by a human expert.
-2. In Lean: prove `RecursionMatchesGame` (the recursion is correct for the game) and the cut inequalities.
+2. In Lean: `RecursionMatchesGame` (the recursion is correct for the game) and the cut inequalities are now proved (Section 7). Still outside Lean are the certified interval and the error rate of the shape limit; formalizing them is possible later work, not a plan.
 3. In the research: a genuinely new idea for uniqueness, for example showing directly that the true split structure rules out an affine branch of `R` (Open Problem 3 of the note). That alone would exclude an interval of minimizers, not several isolated ones.
 
 ## 9. Work since 28 November (as of 10 December 2026)

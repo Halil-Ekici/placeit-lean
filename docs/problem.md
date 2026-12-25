@@ -55,7 +55,7 @@ b · V(n, b) = Σ_{a + d = n − 1}  max_{0 ≤ j ≤ b − 1}  V(a, j) · V(d, 
 
 In Lean (`PlaceitLean/Recursion.lean`) the box count is `b + 1`, the first value is `x + 1` with `x : Fin n`, so `a = x` and `d = n − 1 − x` (the subtraction is exact because `x < n`), and `j` runs over `List.range (b + 1)`.
 
-The recursion is proved on paper. In Lean the game is also defined directly from its rules (`PlaceitLean/Game.lean`), and the two definitions are checked to agree for `1 ≤ B ≤ A ≤ 6`.
+The recursion is proved on paper. In Lean the game is also defined directly from its rules (`PlaceitLean/Game.lean`), and the two definitions are proved to agree for all `A` and `B` (`Game.winProb_eq_P` in `PlaceitLean/GameRecursion.lean`).
 
 ## Where the definitions live in Lean
 
@@ -64,6 +64,7 @@ The recursion is proved on paper. In Lean the game is also defined directly from
 | `PlaceIt.V`, `PlaceIt.P` | `Recursion.lean` | the recursion and the winning probability |
 | `PlaceIt.Vfast_eq` | `Recursion.lean` | the fast table equals `V` (proved) |
 | `PlaceIt.Game.winProb` | `Game.lean` | the game value, defined from the rules |
+| `PlaceIt.Game.winProb_eq_P` | `GameRecursion.lean` | the game value equals `P` (proved) |
 | `PlaceIt.hardest` | `Problem.lean` | the set `S_A` |
 | `PlaceIt.MainQuestion` | `Problem.lean` | the main question (open) |
 | `PlaceIt.MainQuestionGame` | `Problem.lean` | the same question stated with `winProb` |

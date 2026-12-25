@@ -16,9 +16,10 @@ remaining `k` steps (expectation over the next number, best box for each number)
 `winProb A B` is the value of the game started from `B` empty boxes. The definition takes
 exponential time, so it is only evaluated for small `A`.
 
-That `P A B` from `PlaceitLean.Recursion` equals this game value is proved on paper (the first
-number splits the game into two smaller copies of the game; see `PlaceitLean.Recursion`).
-In Lean the equality is checked by computation for `1 ≤ B ≤ A ≤ 6` only (`winProb_eq_P_small`).
+That `P A B` from `PlaceitLean.Recursion` equals this game value (the first number splits the
+game into two smaller copies of the game; see `PlaceitLean.Recursion`) is proved in Lean for all
+`A` and `B`: `Game.winProb_eq_P` in `PlaceitLean.GameRecursion`. The check by computation for
+`1 ≤ B ≤ A ≤ 6` in this file (`winProb_eq_P_small`) does not use that proof.
 -/
 
 namespace PlaceIt.Game

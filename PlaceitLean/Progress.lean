@@ -6,8 +6,11 @@ import PlaceitLean.Problem
 This file states the main research results as **exact Lean propositions**.
 
 * Each `def … : Prop` is the precise statement of a claim. Its docstring gives the status:
-  proved on paper (in the project archive), certified (outward-rounded computation), or open.
-  These are **not proved in Lean**; the file only makes exact what is claimed.
+  proved in Lean (in a later file, named in the docstring), certified (outward-rounded
+  computation outside Lean), or open. **None of them is proved in this file**; it only makes
+  exact what is claimed. `ShapeLimit` (for the shape function `shape`) and `Localization` are
+  proved in `PlaceitLean.ShapeLimit` and `PlaceitLean.Results`. `CertifiedInterval` and
+  `Uniqueness` are **not proved in Lean**.
 * Statements written as `theorem` are proved in Lean. The main one is the logical reduction:
   localization and uniqueness together answer the main question (`limit_of_uniqueness`).
 
@@ -22,9 +25,11 @@ open Filter Topology
 /-- `(1/n) · log V(n, ⌊n t⌋)`. -/
 noncomputable def logV (n : ℕ) (t : ℝ) : ℝ := Real.log ((V n ⌊(n : ℝ) * t⌋₊ : ℚ) : ℝ) / n
 
-/-- **Shape limit** (proved on paper): `g` is the uniform limit of `logV n` on `[0,1]`.
-The archived proof also gives that `g` is concave, `0 ≤ g ≤ H`, and the error is
-`O(√(log n / n))`. -/
+/-- **Shape limit**: `g` is the uniform limit of `logV n` on `[0,1]`. Proved in Lean: such a `g`
+exists (`shapeLimit_shape` in `PlaceitLean.ShapeLimit`), and every such `g` is continuous on
+`[0,1]` with `0 ≤ g ≤ H` there (same file) and concave there (`ShapeLimit.concaveOn` in
+`PlaceitLean.Results`). The archived paper proof also gives the error `O(√(log n / n))`; this
+rate is not proved in Lean. -/
 def ShapeLimit (g : ℝ → ℝ) : Prop :=
   TendstoUniformlyOn (fun n t => logV n t) g atTop (Set.Icc 0 1)
 
@@ -36,10 +41,12 @@ noncomputable def F (g : ℝ → ℝ) (t : ℝ) : ℝ := g t - Real.binEntropy t
 def Minimizers (g : ℝ → ℝ) : Set ℝ :=
   {t | t ∈ Set.Icc 0 1 ∧ ∀ s ∈ Set.Icc (0 : ℝ) 1, F g t ≤ F g s}
 
-/-- **Localization** (proved on paper): `M` is nonempty, and every choice of hardest box ratios
-approaches `M`, in the sense that the distance to `M` tends to `0`. Nonemptiness is part of the
-statement because in Mathlib the distance to `∅` is `0`. For the shape function `M` is also
-closed, so this says that every limit point lies in `M`. -/
+/-- **Localization**: `M` is nonempty, and every choice of hardest box ratios approaches `M`, in
+the sense that the distance to `M` tends to `0`. Proved in Lean for every `g` with
+`ShapeLimit g`: `localization_of_shapeLimit` in `PlaceitLean.Results`. Nonemptiness is part of
+the statement because in Mathlib the distance to `∅` is `0`. For the shape function `M` is also
+closed (a paper argument, not a Lean theorem), so this says that every limit point lies in
+`M`. -/
 def Localization (g : ℝ → ℝ) : Prop :=
   (Minimizers g).Nonempty ∧
   ∀ Bs : ℕ → ℕ, (∀ A, 1 ≤ A → Bs A ∈ hardest A) →
@@ -54,8 +61,10 @@ def CertifiedInterval (g : ℝ → ℝ) : Prop :=
 /-- **Uniqueness** (OPEN, the main open problem): `M` is a single point. -/
 def Uniqueness (g : ℝ → ℝ) : Prop := ∃ c, Minimizers g = {c}
 
-/-- The framework proved on paper or certified by computation, as one proposition.
-Not proved in Lean. -/
+/-- The framework of the research note (§2: shape limit, localization, certified interval) as
+one proposition. **Not proved in Lean**: the shape limit and localization are proved, but the
+certified interval is a computation outside Lean. What is left is exactly `CertifiedInterval`
+for the shape function (`paperFramework_iff_certifiedInterval` in `PlaceitLean.Results`). -/
 def PaperFramework : Prop :=
   ∃ g, ShapeLimit g ∧ Localization g ∧ CertifiedInterval g
 
